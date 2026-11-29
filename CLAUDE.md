@@ -11,9 +11,9 @@
 
 
 > **슬라이드(발표 덱)는 지금 없습니다.** 예전 슬라이드 렌더러·디자인·장면 생성(`deck`)·`/portfolio-edit`·[PPTX로 저장]은 2026-11-27에 모두 지웠습니다(글이 너무 많고 빈 곳이 많아서).
-> 새 슬라이드(2026-11-27~): `project.html` + `assets/deck.js`·`deck.css`가 `decks/<폴더>/deck.json`(장면 목록)과 `decks/<폴더>/fig/*.svg`(다시 그린 그림)를 그립니다. deck.json이 없는 프로젝트는 상세 문서로 안내만 합니다.
-> 장면은 `notes/deck-analysis/`의 지침서(00-지침서.md)와 프로젝트별 설계표에서 옮깁니다 — 핵심만, 시각 자료가 주인공, 빈 곳 없이, 글은 짧은 구절. 지금 만든 것은 1-Bullet-Module(18장)뿐입니다.
-> 점검: `await PFDeck.whenReady()` 뒤 `PFDeck.report()`(overflow·images.broken·errors). 이 파일·`docs/`·`format/`에 남은 예전 슬라이드 설명(`deck` 데이터·`PFScene`·`/portfolio-edit`)은 따르지 않습니다.
+> 새 슬라이드(2026-11-27~): `project.html` + `assets/deck-master.js`(1920×1080 마스터 좌표·색·글자) · `deck.js`·`deck.css`가 `decks/<폴더>/deck.json`(장면 목록)과 `decks/<폴더>/fig/*.svg`(다시 그린 그림)를 그립니다. deck.json이 없는 프로젝트는 상세 문서로 안내만 합니다.
+> 기준은 `notes/deck-analysis/00-가이드.md`(슬라이드 가이드 v2 — 맥락·원칙·구성·문구·모양·점검표, 사용자 피드백을 모두 반영)입니다. 장면은 프로젝트별 설계표에서 옮깁니다 — 핵심만, 시각 자료가 주인공, 빈 곳 없이, 글은 짧은 구절. 모양은 `notes/deck-analysis/01-마스터플랜.md`(Stripe 디자인 접목, PPT 출력용). 지금 만든 것은 1-Bullet-Module 견본(24장: 표지 → 목차 → 개요 → … · 트러블슈팅은 사례마다 문제 › 원인 › 시도 › 해결)뿐이고, PPTX 내보내기는 아직 없습니다.
+> 점검: `await PFDeck.whenReady()` 뒤 `PFDeck.report()`(overflow · header(제목·부제목 한 줄 넘침) · fill(empty-box 상자 안이 빔 · one-sided 한쪽 쏠림) · images.broken · errors). 이 파일·`docs/`·`format/`에 남은 예전 슬라이드 설명(`deck` 데이터·`PFScene`·`/portfolio-edit`)은 따르지 않습니다.
 > `/portfolio-update`를 실행하면 템플릿의 예전 슬라이드 파일이 다시 들어오므로 주의합니다.
 
 ---

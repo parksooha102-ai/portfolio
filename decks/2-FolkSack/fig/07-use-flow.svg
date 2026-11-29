@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="660" viewBox="0 0 1728 660" role="img">
+<title>아이템 사용 흐름</title>
+<desc>슬라이드 본문 크기(1728×660)에 1:1로 그린 시퀀스 다이어그램. 플레이어가 우클릭을 떼면 ItemController가, 오프라인이면 Item.Use()를 불러 실제로 썼는지 bool로 받고(true면 소모), 온라인이면 RoomClient(팀원 A)로 서버에 요청하고 요청을 보냈는지 bool로 받는다. 결과가 true이면 쿨타임은 ItemController 한 곳에서만 시작하고, 미리보기 종료도 한 번만 한다. 서버의 승인·거절은 나중에 이벤트로 온다. 출처: 기술문서 §2.2 시퀀스 다이어그램(휠 UI·ItemTable·IItemInventory·조준 미리보기 구간은 뺌).</desc>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#273951" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" transform="scale(1)"/></marker>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#273951" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#8A96A8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>
+.q7-hd{font:400 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.q7-hm{font:400 26px D2Coding,Consolas,monospace;fill:#0D253D}
+.q7-hs{font:400 18px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.q7-t{font:400 24px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.q7-m{font:400 22px D2Coding,Consolas,monospace;fill:#0D253D}
+.q7-s{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.q7-tab{font:400 18px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.q7-life{stroke:#C1C9D4;stroke-width:1.5;stroke-dasharray:6 6}
+.q7-msg{stroke:#273951;stroke-width:2}
+.q7-ret{stroke:#8A96A8;stroke-width:2;stroke-dasharray:7 5}
+</style>
+</defs>
+<rect width="1728" height="660" fill="#FFFFFF"/>
+
+<!-- 참여자 -->
+<rect x="60" y="2" width="240" height="76" rx="8" fill="#F6F9FC" stroke="#64748D" stroke-width="1.5"/>
+<text class="q7-hd" x="180" y="49" text-anchor="middle">플레이어</text>
+<rect x="480" y="2" width="280" height="76" rx="8" fill="#EBE9FE" stroke="#533AFD" stroke-width="2"/>
+<text class="q7-hm" x="620" y="36" text-anchor="middle">ItemController</text>
+<text class="q7-hs" x="620" y="64" text-anchor="middle">입력 · 소모 · 쿨타임</text>
+<rect x="940" y="2" width="240" height="76" rx="8" fill="#F6F9FC" stroke="#64748D" stroke-width="1.5"/>
+<text class="q7-hm" x="1060" y="36" text-anchor="middle">Item</text>
+<text class="q7-hs" x="1060" y="64" text-anchor="middle">6종이 상속 · 효과</text>
+<rect x="1380" y="2" width="260" height="76" rx="8" fill="#F6F9FC" stroke="#C1C9D4" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text class="q7-hm" x="1510" y="36" text-anchor="middle" style="fill:#64748D">RoomClient</text>
+<text class="q7-hs" x="1510" y="64" text-anchor="middle">서버 통신 · 팀원 A</text>
+
+<!-- 생명선 -->
+<line class="q7-life" x1="180" y1="80" x2="180" y2="652"/>
+<line class="q7-life" x1="620" y1="80" x2="620" y2="652"/>
+<line class="q7-life" x1="1060" y1="80" x2="1060" y2="652"/>
+<line class="q7-life" x1="1510" y1="80" x2="1510" y2="652"/>
+
+<!-- 우클릭 릴리스 -->
+<line class="q7-msg" x1="180" y1="124" x2="614" y2="124" marker-end="url(#ah)"/>
+<text class="q7-t" x="200" y="112">우클릭 릴리스</text>
+
+<!-- 오프라인 / 온라인 묶음 -->
+<rect x="360" y="148" width="1310" height="264" rx="10" fill="none" stroke="#8A96A8" stroke-width="1.5"/>
+<rect x="360" y="148" width="100" height="32" rx="6" fill="#EEF1F5"/><text class="q7-tab" x="410" y="171" text-anchor="middle">오프라인</text>
+<line class="q7-msg" x1="620" y1="214" x2="1054" y2="214" marker-end="url(#ah)"/>
+<text class="q7-m" x="640" y="202">Use(ownerPos, targetPos)</text>
+<line class="q7-ret" x1="1060" y1="262" x2="626" y2="262" marker-end="url(#am)"/>
+<text class="q7-m" x="648" y="250">bool</text><text class="q7-t" x="706" y="251">실제로 썼나</text>
+<text class="q7-s" x="600" y="268" text-anchor="end">true면 소모</text>
+
+<line x1="360" y1="290" x2="1670" y2="290" stroke="#8A96A8" stroke-width="1.5" stroke-dasharray="8 6"/>
+<rect x="360" y="290" width="86" height="32" rx="6" fill="#EEF1F5"/><text class="q7-tab" x="403" y="313" text-anchor="middle">온라인</text>
+<line class="q7-msg" x1="620" y1="346" x2="1504" y2="346" marker-end="url(#ah)"/>
+<text class="q7-m" x="1140" y="334">Request…(itemID)</text>
+<line class="q7-ret" x1="1510" y1="392" x2="626" y2="392" marker-end="url(#am)"/>
+<text class="q7-m" x="1140" y="380">bool</text><text class="q7-t" x="1198" y="381">요청을 보냈나</text>
+
+<!-- 쿨타임 한 곳 -->
+<rect x="400" y="430" width="780" height="92" rx="12" fill="#533AFD"/>
+<text x="436" y="470" style="font:400 26px D2Coding,Consolas,monospace;fill:#FFFFFF">true면 StartCooldown(def)</text>
+<text x="436" y="504" style="font:400 22px Pretendard,'Noto Sans KR',sans-serif;fill:#EBE9FE">쿨타임은 아이템 종류와 관계없이 여기 한 곳에서만 시작</text>
+
+<!-- 미리보기 종료 -->
+<line class="q7-msg" x1="620" y1="572" x2="1054" y2="572" marker-end="url(#ah)"/>
+<text class="q7-m" x="640" y="560">OnClearPreview()</text><text class="q7-s" x="844" y="560">미리보기 종료도 한 번만</text>
+
+<!-- 나중에 도착 -->
+<line class="q7-ret" x1="1510" y1="628" x2="626" y2="628" marker-end="url(#am)"/>
+<text class="q7-s" x="1090" y="616">나중에 도착: 승인 <tspan class="q7-m" style="font-size:20px;fill:#64748D">UsableItemUsed</tspan> · 거절 <tspan class="q7-m" style="font-size:20px;fill:#64748D">RequestFailed</tspan></text>
+</svg>

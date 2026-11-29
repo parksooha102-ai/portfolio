@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="560" viewBox="0 0 1728 560" role="img">
+<title>다이너마이트가 벽 안에서 생성되는 이유</title>
+<desc>슬라이드 본문(결론 띠가 있는 한 그림 크게, 1728×576 안)에 1:1로 그림. 벽에 붙은 채 벽 쪽(오른쪽)으로 던질 때. ① 투척 시작 위치를 플레이어 위치에서 발사 방향 앞으로 launchClearance만큼 밀었다. ② 플레이어 스프라이트가 제대로 분할되지 않아 그림이 왼쪽으로 쏠려 있어, 그림이 벽에 붙어 보일 때 실제 위치는 벽 바로 앞이었다. 두 가지가 겹쳐 시작 위치가 벽 안으로 들어갔고, 다이너마이트가 벽을 통과했다. 출처: 기술문서 §2.5 「온라인 투척의 생성 위치 문제」.</desc>
+<defs>
+<pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#EEF1F5"/><line x1="0" y1="0" x2="0" y2="16" stroke="#C1C9D4" stroke-width="3"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#EA2261" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#273951" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>
+.h{font:500 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.t{font:400 24px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.s{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.r{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#C41A52}
+.m{font:400 22px D2Coding,Consolas,monospace;fill:#0D253D}
+.n{font:600 22px Pretendard,'Noto Sans KR',sans-serif;fill:#FFFFFF}
+</style>
+</defs>
+<rect width="1728" height="560" fill="#FFFFFF"/>
+
+<!-- 범례 (왼쪽) -->
+<circle cx="24" cy="146" r="24" fill="#1C1E54"/><text class="n" x="24" y="154" text-anchor="middle">1</text>
+<text class="t" x="64" y="142">시작 위치를 발사 방향 앞으로 밂</text>
+<text class="m" x="64" y="176">launchClearance</text>
+<circle cx="24" cy="266" r="24" fill="#1C1E54"/><text class="n" x="24" y="274" text-anchor="middle">2</text>
+<text class="t" x="64" y="262">그림이 왼쪽으로 쏠림</text>
+<text class="s" x="64" y="296">스프라이트 분할(피벗) 문제</text>
+
+<!-- 바닥 -->
+<rect x="560" y="446" width="1168" height="28" fill="url(#hatch)" stroke="#C1C9D4" stroke-width="1.5"/>
+<!-- 벽 -->
+<rect x="1160" y="56" width="180" height="390" fill="url(#hatch)" stroke="#8A96A8" stroke-width="2"/>
+<text class="h" x="1250" y="40" text-anchor="middle">벽</text>
+
+<!-- 던지는 방향 -->
+<line x1="620" y1="300" x2="820" y2="300" stroke="#273951" stroke-width="2.5" marker-end="url(#ag)"/>
+<text class="s" x="620" y="280">벽 쪽으로 던짐</text>
+
+<!-- 보이는 그림(스프라이트) -->
+<rect x="980" y="226" width="180" height="220" rx="10" fill="#F6F9FC" stroke="#64748D" stroke-width="2"/>
+<circle cx="1070" cy="274" r="26" fill="#FFFFFF" stroke="#64748D" stroke-width="2"/>
+<path d="M1034 326H1106M1070 300V372M1070 372L1044 428M1070 372L1096 428" stroke="#64748D" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text class="t" x="1070" y="210" text-anchor="middle">보이는 그림</text>
+
+<!-- 실제 위치 -->
+<line x1="1070" y1="452" x2="1070" y2="498" stroke="#8A96A8" stroke-width="1.5" stroke-dasharray="3 3"/>
+<line x1="1138" y1="326" x2="1138" y2="498" stroke="#EA2261" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle cx="1138" cy="326" r="11" fill="#EA2261"/>
+<text class="s" x="1062" y="528" text-anchor="end">그림 가운데</text>
+<text class="r" x="1146" y="528">실제 위치</text>
+<circle cx="1104" cy="520" r="20" fill="#1C1E54"/><text class="n" x="1104" y="528" text-anchor="middle" style="font-size:20px">2</text>
+
+<!-- 밀어낸 시작 위치 (벽 안) -->
+<line x1="1152" y1="326" x2="1206" y2="326" stroke="#EA2261" stroke-width="3" marker-end="url(#ar)"/>
+<rect x="1212" y="308" width="56" height="36" rx="5" fill="#FDEAF0" stroke="#EA2261" stroke-width="2.5"/>
+<rect x="1186" y="260" width="108" height="32" rx="6" fill="#FFFFFF"/>
+<text class="r" x="1240" y="283" text-anchor="middle">시작 위치</text>
+<circle cx="1180" cy="378" r="20" fill="#1C1E54"/><text class="n" x="1180" y="386" text-anchor="middle" style="font-size:20px">1</text>
+
+<!-- 벽 통과 -->
+<line x1="1272" y1="326" x2="1500" y2="326" stroke="#EA2261" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#ar)"/>
+<text class="t" x="1516" y="334" style="fill:#C41A52">벽을 통과</text>
+</svg>

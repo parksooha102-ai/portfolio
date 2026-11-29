@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="500" viewBox="0 0 1728 500" role="img">
+<title>관통 3회 탄이 적 하나에 세 번 꽂힘</title>
+<desc>슬라이드 본문(결론 띠가 있는 한 그림 크게, 1728×576 안)에 1:1로 그림. 관통 3회 탄이 적 A의 몸을 지나는 동안, 물리 프레임 1·2·3마다 레이캐스트가 같은 적 A를 다시 맞혀 관통력이 3에서 0까지 줄어든다. 출처: 기술문서 §3.4.</desc>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="20" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#8A96A8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>
+.h{font:500 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.t{font:400 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.s{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.r{font:500 26px Pretendard,'Noto Sans KR',sans-serif;fill:#C41A52}
+.pill{fill:#FFFFFF;stroke:#C1C9D4;stroke-width:1.5}
+</style>
+</defs>
+<rect width="1728" height="500" fill="#FFFFFF"/>
+<text class="h" x="0" y="30">관통 3회 탄이 적 A의 몸을 지나는 동안</text>
+<line x1="0" y1="50" x2="1728" y2="50" stroke="#EA2261" stroke-width="3"/>
+
+<ellipse cx="864" cy="290" rx="520" ry="190" fill="#F6F9FC" stroke="#64748D" stroke-width="1.5"/>
+<text class="t" x="864" y="150" text-anchor="middle">적 A</text>
+
+<line x1="120" y1="290" x2="1600" y2="290" stroke="#C1C9D4" stroke-width="3" stroke-dasharray="10 8" marker-end="url(#ag)"/>
+<text class="s" x="130" y="270">탄환 진행</text>
+
+<rect class="pill" x="564" y="200" width="120" height="40" rx="20"/><text class="s" x="624" y="227" text-anchor="middle">프레임 1</text>
+<rect class="pill" x="804" y="200" width="120" height="40" rx="20"/><text class="s" x="864" y="227" text-anchor="middle">프레임 2</text>
+<rect class="pill" x="1044" y="200" width="120" height="40" rx="20"/><text class="s" x="1104" y="227" text-anchor="middle">프레임 3</text>
+
+<circle cx="624" cy="290" r="16" fill="#EA2261" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="864" cy="290" r="16" fill="#EA2261" stroke="#FFFFFF" stroke-width="3"/>
+<circle cx="1104" cy="290" r="16" fill="#EA2261" stroke="#FFFFFF" stroke-width="3"/>
+
+<text class="r" x="624" y="352" text-anchor="middle">관통 −1</text>
+<text class="r" x="864" y="352" text-anchor="middle">관통 −1</text>
+<text class="r" x="1104" y="352" text-anchor="middle">관통 −1</text>
+<text class="s" x="624" y="390" text-anchor="middle">남은 관통 2</text>
+<text class="s" x="864" y="390" text-anchor="middle">남은 관통 1</text>
+<text class="s" x="1104" y="390" text-anchor="middle">남은 관통 0</text>
+</svg>

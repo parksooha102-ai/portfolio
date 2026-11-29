@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>프로젝트 · 슬라이드</title>
 <link rel="icon" href="data:," />
-<!-- 슬라이드(2026-11-27 새로 만듦): project.html?p=<폴더 이름>. decks/<폴더>/deck.json(설계표에서 옮긴 장면 목록)과 decks/<폴더>/fig/*.svg를 그립니다.
+<!-- 슬라이드(2026-11-27 새로 만듦): project.html?p=<폴더 이름>. decks/<폴더>/deck.json(설계표에서 옮긴 장면 목록)과 decks/<폴더>/fig/*.svg를
+     1920×1080 마스터(notes/deck-analysis/01-마스터플랜.md, Stripe 슬라이드 디자인 접목) 위에 그립니다.
      deck.json이 없으면 상세 문서로 안내만 합니다. 원칙: 핵심만 · 시각 자료가 주인공 · 빈 곳 없이 · 글은 짧은 구절(notes/deck-analysis/00-지침서.md).
      CDN 버전 고정: Pretendard v1.3.9, D2Coding 1.3.2, highlight.js 11.9.0 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
@@ -15,6 +16,7 @@
 </head>
 <body>
 <main id="deck" aria-live="polite"><p class="dk-loading">불러오는 중…</p></main>
+<script src="assets/deck-master.js"></script><!-- 마스터 좌표·색·글자(HTML과 PPTX가 함께 씀) -->
 <script src="assets/deck.js"></script>
 </body>
 </html>

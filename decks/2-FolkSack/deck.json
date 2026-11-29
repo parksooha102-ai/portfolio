@@ -1,0 +1,375 @@
+{
+  "project": "2-FolkSack",
+  "title": "아이템 사용 시스템",
+  "titleEn": "FOLK SACK",
+  "short": "FOLK SACK 아이템 사용 시스템",
+  "coverLabel": "포트폴리오 · 박수하",
+  "byline": "박수하 · 3인 팀 프로젝트 · 2026.08.23 ~ 09.10 (약 3주) · Unity 6 · URP 2D",
+  "source": "notes/deck-analysis/2-FolkSack.md 설계표 + 00-가이드.md v2 (원문: src/2-FolkSack/기술문서_초안_아이템시스템.md)",
+  "cases": {
+    "1": { "name": "뜨지 않는 서버 실패 메시지", "steps": ["문제", "원인", "해결"] },
+    "2": { "name": "거절돼도 도는 쿨타임", "steps": ["문제", "원인", "해결"] },
+    "3": { "name": "벽을 통과하는 다이너마이트", "steps": ["문제", "원인", "시도", "해결"] }
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "아이템 사용 시스템",
+      "sub": "3인 팀 2D 멀티플레이 채굴 게임에서, 아이템 6종이 같은 규칙으로 쓰이게 만든 시스템"
+    },
+    {
+      "layout": "toc",
+      "title": "목차"
+    },
+    {
+      "ch": 1, "layout": "cards",
+      "title": "2D 멀티플레이 채굴 게임의 아이템 담당",
+      "sub": "여러 명이 한 맵을 파 내려가는 게임에서, 아이템 사용 시스템과 상점을 맡았다",
+      "cards": [
+        { "tag": "만든 것", "head": "아이템 사용 시스템과 상점", "list": ["곡괭이 · 다이너마이트 · 지뢰 · 횃불 · 포션 · 탐지기", "아이템 데이터 표, 쿨타임, 데이터 기반 상점"], "pin": "그 밖에 리스폰 · 초기 캐릭터 조작" },
+        { "tag": "팀", "head": "3인 팀", "list": ["팀원 A: 지형 생성·붕괴, 서버 권위 멀티플레이, 인게임 UI", "팀원 B: 그래픽·UI 디자인, 사운드"], "pin": "2026.08.23 ~ 09.10 (약 3주) · Unity 6 · URP 2D" },
+        { "tag": "담당 경계", "head": "서버 쪽은 팀원 A", "list": ["서버 사용 판정, 거절 시 쿨타임 되돌리기, 상점 구매 연결", "설계 결정은 직접 하거나 팀원과 함께"], "pin": "구현·리팩터링 보조: Claude Code" }
+      ],
+      "take": "상황에 맞는 아이템을 골라 꺼내 쓰는 판단의 재미",
+      "takeTag": "목표",
+      "src": "1.1, 1.2, 1.4, 5.2, 부록 A·B"
+    },
+    {
+      "ch": 1, "layout": "wide",
+      "title": "채굴 · 상점 · 더 깊이로 도는 핵심 루프",
+      "sub": "깊이 내려갈수록 위험과 보상이 함께 커져, 플레이어는 이 루프를 되풀이한다",
+      "visuals": [
+        { "src": "src/2-FolkSack/이미지/1-1_loop_mine.png", "w": 1600, "h": 900, "alt": "채굴: 노란 테두리가 곡괭이로 부술 타일" },
+        { "src": "src/2-FolkSack/이미지/1-1_loop_shop.png", "w": 1600, "h": 900, "alt": "상점: 마을에서 광석을 팔고 곡괭이·아이템을 산다" },
+        { "src": "src/2-FolkSack/이미지/1-1_loop_deeper.png", "w": 1600, "h": 900, "alt": "더 깊이: 세로 굴을 파고 내려간다" }
+      ],
+      "cards": [
+        { "num": "①", "head": "채굴", "text": "곡괭이로 타일을 부숴 광물을 캠" },
+        { "num": "②", "head": "상점", "text": "마을에서 광석을 팔고 곡괭이·아이템을 삼" },
+        { "num": "③", "head": "더 깊이", "text": "세로 굴을 파고 내려감" }
+      ],
+      "take": "아이템은 이 루프 안에서 자원을 찾고, 다른 플레이어를 견제하고, 위기를 빠져나가는 도구다",
+      "takeTag": "아이템",
+      "src": "1.1 핵심 루프"
+    },
+    {
+      "ch": 1, "layout": "wide",
+      "title": "쓰임이 다른 아이템 6종",
+      "sub": "쿨타임은 같은 아이템을 연달아 쓰지 못하게 해, 상황마다 어떤 아이템을 꺼낼지 고르게 한다",
+      "visual": { "src": "src/2-FolkSack/이미지/3-3_cooldown_itembar.png", "w": 1080, "h": 226, "alt": "아이템 바: 곡괭이, 다이너마이트, 포션(쿨타임 중), 탐지기, 지뢰, 횃불, 광물" },
+      "cards": [
+        { "tag": "탐색", "head": "탐지기 · 횃불", "text": "주변 자원 위치 표시 · 주변을 밝힘" },
+        { "tag": "견제", "head": "지뢰 · 다이너마이트", "text": "다른 플레이어에 반응해 폭발 · 폭발로 피해" },
+        { "tag": "위기 탈출", "head": "포션 · 다이너마이트", "text": "체력 회복 · 지형을 부숨" },
+        { "tag": "채굴", "head": "곡괭이", "text": "지형을 팜, 등급마다 사거리·굴착력이 다름" }
+      ],
+      "take": "그래서 아이템이 늘어나도, 모든 아이템이 같은 규칙으로 사용·소모·쿨타임 처리돼야 했다",
+      "takeTag": "그래서",
+      "src": "1.2 목적 표, 2.3 첫 문장"
+    },
+    {
+      "ch": 2, "layout": "code",
+      "title": "아이템마다 따로 적힌 사용 처리",
+      "sub": "멀티플레이 사용 처리가 아이템 종류별 분기로 나뉘어, 쿨타임이 다이너마이트에만 걸렸다",
+      "code": [
+        {
+          "label": "다이너마이트", "name": "ItemController · 리팩터링 전 (발췌)",
+          "lines": [
+            "case DynamiteItem:",
+            "{",
+            "    bool requested = roomClient.RequestDynamiteThrow(…);",
+            "    if (requested == false)",
+            "        Debug.LogWarning(…);",
+            "    else",
+            "        StartCooldown(activeItem.Def);",
+            "    activeItem.OnClearPreview();",
+            "    isPreviewingActiveItem = false;",
+            "    return;",
+            "}"
+          ],
+          "mark": { "7": "①", "8": "②" }
+        },
+        {
+          "label": "지뢰 · 포션 · 탐지기", "name": "같은 switch의 나머지 분기",
+          "lines": [
+            "case MineItem:",
+            "{",
+            "    bool requested = roomClient.RequestMinePlacement(…);",
+            "    if (requested == false)",
+            "        Debug.LogWarning(…);",
+            "    // StartCooldown 없음",
+            "    activeItem.OnClearPreview();",
+            "    isPreviewingActiveItem = false;",
+            "    return;",
+            "}",
+            "case Potion: case Detector: { … }  // 같은 모양"
+          ],
+          "mark": { "6": "③", "7": "②" }
+        }
+      ],
+      "cards": [
+        { "num": "①", "text": "쿨타임 시작은 다이너마이트 분기에만 있음" },
+        { "num": "②", "text": "서버 요청 · 미리보기 종료를 분기마다 반복" },
+        { "num": "③", "text": "지뢰 · 포션 · 탐지기에는 쿨타임이 걸리지 않음" }
+      ],
+      "src": "2.1 ①·③ 코드 블록"
+    },
+    {
+      "ch": 3, "layout": "hero",
+      "title": "소모와 쿨타임을 맡는 `ItemController`",
+      "sub": "아이템은 효과를 내고 실제로 썼는지만 돌려주며, 그 뒤의 처리는 한 곳에서 한다",
+      "visual": { "svg": "fig/07-use-flow.svg", "alt": "우클릭 홀드·릴리스 → 오프라인 Use() bool / 온라인 RoomClient 요청 bool → true면 StartCooldown 한 곳 → OnClearPreview 한 번" },
+      "src": "2.2 본문·시퀀스·클래스 표"
+    },
+    {
+      "ch": 3, "layout": "options",
+      "title": "실제로 썼는지를 돌려주는 `Use()`",
+      "sub": "사용하지 못했을 때 소모하지 않으려면, 아이템이 결과를 알려 줄 통로가 있어야 한다",
+      "options": [
+        { "tag": "[A] 처음 방식", "head": "`void`, 호출 뒤 무조건 소모", "kv": [["장점", "단순함. 아이템은 효과만 내면 됨"], ["단점", "사용이 막혀도 아이템이 사라짐"]], "pin": "막힌 지뢰도 인벤토리에서 빠지던 원인" },
+        { "tag": "[B] 채택", "head": "`bool` 반환, 성공했을 때만 소모", "kv": [["장점", "실패한 사용은 소모되지 않고, 부수 효과가 한 곳에 모임"], ["단점", "모든 아이템이 \"`true` = 실제로 사용\" 약속을 지켜야 함"]], "pin": "팀 공동 결정 · 약속은 `Item.cs` 주석으로 남김", "pick": true }
+      ],
+      "take": "`false`를 돌려주면 아이템도 줄지 않고 쿨타임도 걸리지 않는다",
+      "takeTag": "결과",
+      "src": "2.1 ②, 2.2 「사용 결과 — void vs bool」, 5.2"
+    },
+    {
+      "ch": 3, "layout": "hero",
+      "title": "인스턴스가 아니라 `itemID`에 둔 쿨타임",
+      "sub": "인스턴스에 두면, 아이템을 바꿨다 돌아오는 것만으로 쿨타임을 우회할 수 있다",
+      "visual": { "svg": "fig/09-cooldown-itemid.svg", "alt": "[A] 인스턴스 필드: 교체 후 재장착하면 쿨타임 초기화 / [B] itemID별 사용 가능 시각: 재장착해도 남은 쿨타임 유지" },
+      "take": "쿨타임 관리까지 `ItemController`가 맡아 책임이 늘었고, 아직 덜어 내지 못했다",
+      "takeTag": "대가",
+      "src": "2.3 본문·「쿨타임 저장 위치」, 5.2"
+    },
+    {
+      "ch": 3, "layout": "aside", "maxCols": 8,
+      "title": "설치 과정을 한 번만 쓰는 `PlaceableItemBase<T>`",
+      "sub": "지뢰와 횃불은 놓는 과정이 같고 설치된 뒤에 하는 일만 달라, 둘을 나눴다",
+      "visual": { "svg": "fig/10-placeable-base.svg", "alt": "Item ← PlaceableItemBase ← PlaceableItemBase<T> ← MineItem·TorchItem, 설치된 뒤 동작은 IPlaceable을 구현한 MineExplosive·TorchLight" },
+      "cards": [
+        { "tag": "같은 것", "head": "설치 과정", "text": "셀 계산 → 중복 확인 → 생성 → `Place()`" },
+        { "tag": "다른 것", "head": "설치 뒤 동작", "text": "지뢰는 다가온 플레이어에 반응해 폭발, 횃불은 주변을 밝힘" },
+        { "head": "옮긴 계기", "text": "횃불을 더할 때, 지뢰 안에 있던 설치 흐름을 복사하지 않고 베이스로 옮김" }
+      ],
+      "src": "3.1 표, 3.2"
+    },
+    {
+      "ch": 4, "layout": "code",
+      "title": "성공 판정 뒤 한 곳에서 거는 쿨타임",
+      "sub": "분기는 성공 여부만 돌려주고, 쿨타임은 호출한 쪽 한 곳에서 건다",
+      "code": [
+        {
+          "label": "사용", "name": "ItemController.cs (발췌)",
+          "lines": [
+            "if (IsOnCooldown(activeItem.Def) == false)",
+            "{",
+            "    Item item = activeItem; // 소모로 해제되기 전에 참조 확보",
+            "    if (TryUseActiveItem(item, ownerPos, mouseWorldPos, out string requestId))",
+            "    {",
+            "        StartCooldown(item.Def);                   // 쿨타임 시작은 여기 한 곳에서만",
+            "        TrackPendingCooldown(requestId, item.Def); // (팀원 A 구현) 거절에 대비해 기록",
+            "    }",
+            "}",
+            "",
+            "// 어떤 분기를 탔든 미리보기 종료는 여기서 한 번만",
+            "activeItem?.OnClearPreview();",
+            "isPreviewingActiveItem = false;"
+          ],
+          "mark": { "1": "①", "4": "②", "6": "③", "12": "④" }
+        }
+      ],
+      "cards": [
+        { "num": "①", "text": "쿨타임 중이면 쓰지 않음" },
+        { "num": "②", "text": "오프라인은 `Use()`, 온라인은 서버 요청. 성공 여부만 돌려줌" },
+        { "num": "③", "text": "아이템 종류와 관계없이 쿨타임은 여기서 시작" },
+        { "num": "④", "text": "미리보기 종료도 한 번만" }
+      ],
+      "src": "2.4 코드·「쿨타임을 한 곳으로 모은 과정」"
+    },
+    {
+      "ch": 4, "layout": "code",
+      "title": "프리팹 필드 하나만 남은 16줄 아이템 클래스",
+      "sub": "설치할 수 없으면 베이스가 `false`를 돌려주고, 아이템 클래스에는 프리팹만 남는다",
+      "code": [
+        {
+          "label": "베이스", "name": "PlaceableItemBase<TPlaceable>.Use() (발췌)",
+          "lines": [
+            "if (TryResolvePlacement(ownerPos,",
+            "        out Vector2Int cell, out Vector3 placePosition) == false)",
+            "    return false; // 셀을 못 찾으면 실패",
+            "",
+            "if (GridOccupancy<TPlaceable>.IsOccupied(cell))",
+            "    return false; // 같은 타입은 한 셀에 하나만",
+            "",
+            "TPlaceable instance =",
+            "    Instantiate(prefab, placePosition, Quaternion.identity);",
+            "instance.Place(placePosition, cell);",
+            "return true;"
+          ],
+          "mark": { "3": "①", "6": "①", "10": "②" }
+        },
+        {
+          "label": "횃불", "name": "TorchItem.cs (클래스 전체)",
+          "lines": [
+            "public class TorchItem",
+            "    : PlaceableItemBase<TorchLight>",
+            "{",
+            "    [SerializeField]",
+            "    private TorchLight torchPrefab;",
+            "",
+            "    protected override TorchLight Prefab",
+            "        => torchPrefab;",
+            "}"
+          ],
+          "mark": { "5": "③" }
+        }
+      ],
+      "cards": [
+        { "num": "①", "text": "셀이 없거나 이미 차 있으면 `false`. 소모도 쿨타임도 없음" },
+        { "num": "②", "text": "설치 뒤 동작은 생성한 개체의 `Place()`로 넘김" },
+        { "num": "③", "text": "다른 점은 프리팹뿐. 지뢰·횃불 파일 모두 16줄" }
+      ],
+      "src": "3.3 코드, 3.4"
+    },
+    {
+      "ch": 4, "layout": "aside", "maxCols": 7,
+      "title": "상점 코드에 없는 판매 목록",
+      "sub": "표 파일 한 줄이 아이템 정의가 되고, 판매 조건에 맞으면 그대로 상점 카드가 된다",
+      "visual": { "src": "src/2-FolkSack/이미지/3-5_shop_item_tab.png", "w": 1600, "h": 1326, "alt": "상점 아이템 탭: 다이너마이트 15, 포션 20, 탐지기 30, 지뢰 25, 횃불 5골드 카드 5장" },
+      "cards": [
+        { "head": "`Items.tsv` 50–54행", "list": ["`50  다이너마이트  15  Usable`", "`51  포션  20  Usable`", "`52  탐지기  30  Usable`", "`53  지뢰  25  Usable`", "`54  횃불  5  Usable`"], "pin": "판매 조건: 가격이 0보다 크고, 환전·골드 타입이 아님" },
+        { "tag": { "text": "팀원 A", "tone": "owner" }, "text": "잠금 표시 · 업그레이드 할인 · 구매 서버 연결" }
+      ],
+      "src": "4.1, 4.4"
+    },
+    {
+      "ch": 5, "case": { "id": "1", "at": ["문제", "원인"] }, "layout": "hero",
+      "title": "서버가 거절해도 뜨지 않던 실패 메시지",
+      "sub": "같은 사용 조건을 클라이언트가 먼저 검증하고, 실패하면 서버의 결과를 보기 전에 돌아갔다",
+      "visual": { "svg": "fig/t1-client-check.svg", "alt": "클라이언트 검증(사망·채팅 중·진행·스폰 지역) 실패 → return, 서버의 실패 사유 출력까지 닿지 않음" },
+      "src": "2.1 ④, 2.5 「사용 판정은 서버 한 곳에서」"
+    },
+    {
+      "ch": 5, "case": { "id": "1", "at": ["해결"] }, "layout": "cards",
+      "title": "판정을 서버 한 곳으로 모은 41줄 제거",
+      "sub": "서버가 이미 최종 판정을 하므로, 같은 검증을 클라이언트에 두면 두 판정이 언제든 어긋날 수 있다",
+      "cards": [
+        { "tag": { "text": "해결", "tone": "after" }, "head": "클라이언트 검증 41줄 제거", "list": ["사망 · 채팅 중 · 진행 상태 · 스폰 지역 검증을 지움", "판정은 서버 한 곳에서"], "pin": "팀 공동 결정, 제거는 본인" },
+        { "tag": { "text": "결과", "tone": "after" }, "head": "서버의 실패 메시지가 뜸", "list": ["서버가 거절하면 서버가 보낸 실패 사유가 화면에 나옴"], "pin": "놓친 검증 2개는 07 회고에" }
+      ],
+      "src": "2.5 「사용 판정은 서버 한 곳에서」, 5.2"
+    },
+    {
+      "ch": 5, "case": { "id": "2", "at": ["문제", "원인"] }, "layout": "table",
+      "title": "같은 `true`, 다른 뜻",
+      "sub": "서버가 사용을 거절해도 쿨타임이 돌았다. 온라인의 `true`는 요청을 보냈다는 뜻이었다",
+      "table": {
+        "head": ["", "오프라인", "온라인"],
+        "rows": [
+          ["`true`의 뜻", ["아이템 사용 성공", "효과가 실제로 적용됨"], ["서버 요청 전송 성공", "아직 서버가 승인하지 않음"]],
+          ["아이템 소모", ["`ItemController`가 줄임", "성공했을 때만"], ["서버가 보낸 인벤토리를 따름", "클라이언트는 줄이지 않음"]],
+          ["쿨타임", ["사용 성공 시 시작", "실패하면 걸리지 않음"], ["요청을 보내면 시작", "서버가 나중에 거절해도 그대로 돎"]]
+        ]
+      },
+      "take": "아이템 담당인 본인은 사용 성공으로, 서버 담당 팀원 A는 요청 성공으로 이해하고 있었다",
+      "takeTag": "원인",
+      "src": "2.1 ⑤, 2.5 표, 2.6 원인"
+    },
+    {
+      "ch": 5, "case": { "id": "2", "at": ["해결"] }, "layout": "steps",
+      "title": "거절된 요청의 쿨타임만 되돌리는 `requestId`",
+      "sub": "팀원 A가 `true`의 뜻은 요청 전송 성공으로 두고, 거절된 요청만 되돌리게 했다",
+      "steps": [
+        { "head": "요청할 때 기록", "list": ["`requestId`와 아이템 ID를", "대기 목록 `pendingCooldowns`에 기록"] },
+        { "head": "승인되면 기록만 지움", "list": ["`UsableItemUsed`", "쿨타임은 그대로 돎"] },
+        { "head": "거절되면 되돌림", "tone": "pick", "list": ["`RequestFailed`", "그 `requestId`로 시작한 쿨타임만 지움"] }
+      ],
+      "take": "서버가 사용을 거절하면 실패 메시지가 뜨고, 쿨타임은 돌지 않는다",
+      "takeTag": "결과",
+      "src": "2.6 해결, 5.2"
+    },
+    {
+      "ch": 5, "case": { "id": "3", "at": ["문제", "원인"] }, "layout": "hero",
+      "title": "벽 안에서 생겨 벽을 통과한 다이너마이트",
+      "sub": "벽에 붙은 채 벽 쪽으로 던지면, 투척 시작 위치가 벽 안으로 들어갔다",
+      "visual": { "svg": "fig/t3-wall-spawn.svg", "alt": "① 시작 위치를 앞으로 미는 launchClearance ② 왼쪽으로 쏠린 플레이어 그림 → 시작 위치가 벽 안" },
+      "take": "시작 위치를 앞으로 미는 계산과, 왼쪽으로 쏠린 플레이어 그림이 겹쳤다",
+      "takeTag": "원인",
+      "src": "2.5 「온라인 투척의 생성 위치 문제」 문제·재현 조건·원인"
+    },
+    {
+      "ch": 5, "case": { "id": "3", "at": ["시도", "해결"] }, "layout": "steps",
+      "title": "계산값 대신 바로잡은 스프라이트 피벗",
+      "sub": "미는 거리를 줄여도 남던 문제는, 원인인 플레이어 그림의 피벗을 바로잡자 사라졌다",
+      "steps": [
+        { "head": "시도", "list": ["시작 위치를 미는 거리를 줄임", "`launchClearance` 0.05 → 0.01"], "pin": "계산은 팀원 A가 넣음, 원인 찾기와 제거는 본인" },
+        { "head": "남은 문제", "tone": "bad", "list": ["거리만 줄었을 뿐 벽 안에서 생성됨", "계산값으로는 그림이 쏠린 원인을 못 없앰"] },
+        { "head": "해결", "tone": "pick", "list": ["플레이어 스프라이트의 피벗을 바로잡음", "위치 계산 메서드와 설정값을 지움", "플레이어 위치에서 던지고, 충돌만 무시"] }
+      ],
+      "take": "벽에 붙어 던져도 다이너마이트가 벽 안에서 생성되지 않는다",
+      "takeTag": "결과",
+      "src": "2.5 「온라인 투척의 생성 위치 문제」 해결 시도·최종 대응·결과·기여 구분"
+    },
+    {
+      "ch": 6, "layout": "aside",
+      "title": "멀티플레이에서도 쿨타임이 도는 포션·탐지기",
+      "sub": "다이너마이트에만 걸리던 쿨타임이, 이제 아이템 종류와 관계없이 같은 규칙으로 걸린다",
+      "visual": { "src": "src/2-FolkSack/이미지/2-4_cooldown_potion_detector.gif", "w": 720, "h": 602, "alt": "멀티플레이에서 포션·탐지기를 쓰면 수량이 줄고 그 칸에 쿨타임이 돈다(한 녹화의 두 장면, 사이 77초 생략)" },
+      "cards": [
+        { "tag": { "text": "전", "tone": "before" }, "head": "쿨타임 없음", "text": "멀티플레이의 지뢰 · 포션 · 탐지기" },
+        { "tag": { "text": "후", "tone": "after" }, "head": "같은 규칙", "text": "쓰면 수량이 줄고, 그 칸에 쿨타임이 돎" },
+        { "head": "녹화", "text": "한 녹화의 두 장면(포션 → 탐지기), 사이 77초 생략" }
+      ],
+      "src": "문서 머리 GIF, 2.4"
+    },
+    {
+      "ch": 6, "layout": "table",
+      "title": "공통화는 달성, 서버 판정과 표 데이터는 예외가 남음",
+      "sub": "밸런스 조정 3건은 표 파일만 고쳤고, C# 코드는 한 줄도 바뀌지 않았다",
+      "table": {
+        "head": ["목표", "", "결과"],
+        "sym": 1,
+        "rows": [
+          ["모든 아이템이 같은 사용 규칙을 따른다", "○", "6종이 같은 규칙, 온라인 요청만 타입별 분기"],
+          ["사용하지 못했으면 소모하지 않는다", "◎", "설치가 막히면 소모 · 쿨타임 없음"],
+          ["설치 과정이 같으면 한 번만 쓴다", "◎", "지뢰 · 횃불 클래스 각 16줄"],
+          ["멀티플레이의 최종 판정은 서버가 한다", "○", "클라이언트 검증 41줄 제거, 2개 남음"],
+          ["판매 목록과 수치는 표 파일로 정한다", "○", "상점 카드 8장 모두 표에서, 곡괭이 칼럼은 남음"],
+          ["상황에 맞는 아이템을 골라 쓴다", "△", "팀 내부 플레이와 수업 발표 시연까지"]
+        ]
+      },
+      "legend": "◎ 달성 · ○ 예외가 남음 · △ 팀 밖에서는 확인 못 함",
+      "src": "1.2 목표 표, 4.6, 5.1, 5.2"
+    },
+    {
+      "ch": 7, "layout": "cards",
+      "title": "같은 규칙을 아직 막고 있는 세 곳",
+      "sub": "입력·소모·쿨타임은 한 곳으로 모았지만, 온라인 요청과 판정에는 아이템마다 다른 곳이 남았다",
+      "cards": [
+        { "tag": "1순위", "head": "온라인 요청의 타입별 분기", "list": ["아이템 타입마다 서버 요청을 따로 고름", "새 아이템마다 이 분기를 고쳐야 함"], "pin": "개선안(미구현): 각 `Item`이 자기 요청을 만듦" },
+        { "tag": "2순위", "head": "`ItemController` 562줄", "list": ["입력 · 쿨타임 · 채굴 · 네트워크를 모두 맡음", "쿨타임만 고쳐도 같은 파일을 건드림"], "pin": "개선안(미구현): 쿨타임 관리자 · 입력 해석기 분리" },
+        { "tag": "3순위", "head": "남은 클라이언트 검증 2개", "list": ["스폰 지역 · 체력이 가득 참", "서버와 판정 기준이 다시 어긋날 수 있음"], "pin": "개선안(미구현): 지우고 서버의 실패 사유로만 안내" }
+      ],
+      "src": "5.3 순위 1–3, 2.5"
+    },
+    {
+      "ch": 7, "layout": "cards",
+      "title": "이 프로젝트에서 배운 세 가지",
+      "sub": "일단 동작하는 것과 팀이 함께 유지보수할 수 있는 것은 다르다",
+      "cards": [
+        { "tag": "공통화", "head": "공통화는 책임의 위치 정하기", "list": ["쿨타임 버그는 코드가 길어서가 아니라, 사용한 뒤의 처리를 누가 맡는지 정하지 않아서 생김"], "pin": "한 곳으로 모으자 같은 규칙이 적용됨" },
+        { "tag": "경계", "head": "겹치는 구간은 책임자와 값의 뜻부터", "list": ["검증이 겹쳐 서버의 실패 사유가 안 뜸", "`bool`의 뜻이 달라 거절돼도 쿨타임이 돎"], "pin": "다음에는 역할 경계와 데이터 의미를 문서로" },
+        { "tag": "원인", "head": "증상이 아니라 원인을 고친다", "list": ["계산값을 줄여도 남던 벽 통과가, 스프라이트 피벗을 고치자 사라짐"], "pin": "그래픽 문제를 로직으로 덮으면 다른 곳에서 버그" }
+      ],
+      "take": "흩어져 있던 사용 · 소모 · 쿨타임 규칙을 한 곳으로 모아, 아이템 6종이 같은 규칙으로 쓰이게 했다",
+      "takeDark": true, "takeTag": "결론",
+      "src": "5.4"
+    },
+    {
+      "layout": "closing",
+      "title": "아이템 6종, 하나의 사용 규칙",
+      "sub": "코드와 다이어그램, 설계 과정 전체는 상세 문서에 정리되어 있다"
+    }
+  ]
+}

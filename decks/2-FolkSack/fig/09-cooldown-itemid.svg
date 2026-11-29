@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="560" viewBox="0 0 1728 560" role="img">
+<title>쿨타임 저장 위치: 인스턴스 vs itemID</title>
+<desc>슬라이드 본문(결론 띠가 있는 한 그림 크게, 1728×576 안)에 1:1로 그림. [A] 아이템 인스턴스의 필드: 포션 사용으로 쿨타임 시작 → 다른 아이템으로 바꾸면 포션 인스턴스를 없앰 → 다시 장착하면 새 인스턴스 → 쿨타임이 초기화되어 교체만으로 우회. [B] itemID별 사용 가능 시각(Dictionary, 채택): 같은 순서로 바꿔도 기록이 남아, 다시 장착해도 남은 쿨타임이 그대로. 휠 UI도 itemID로 조회해 장착하지 않은 칸에도 쿨타임을 그림. 출처: 기술문서 §2.3.</desc>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#8A96A8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>
+.h{font:500 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.t{font:400 24px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.s{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.m{font:400 20px D2Coding,Consolas,monospace;fill:#0D253D}
+.n{font:600 20px Pretendard,'Noto Sans KR',sans-serif;fill:#FFFFFF}
+.box{fill:#F6F9FC;stroke:#64748D;stroke-width:1.5}
+.bad{fill:#FDEAF0;stroke:#EA2261;stroke-width:2}
+.good{fill:#EBE9FE;stroke:#533AFD;stroke-width:2}
+.arr{stroke:#8A96A8;stroke-width:2}
+</style>
+</defs>
+<rect width="1728" height="560" fill="#FFFFFF"/>
+
+<!-- [A] 줄 -->
+<text class="h" x="0" y="74">[A] 인스턴스의 필드</text>
+<line x1="0" y1="94" x2="340" y2="94" stroke="#EA2261" stroke-width="3"/>
+<text class="s" x="0" y="132">쿨타임이 아이템 자기 상태라</text>
+<text class="s" x="0" y="160">직관적</text>
+
+<rect class="box" x="400" y="40" width="302" height="124" rx="10"/>
+<circle cx="434" cy="78" r="18" fill="#1C1E54"/><text class="n" x="434" y="85" text-anchor="middle">1</text>
+<text class="t" x="464" y="87">포션 사용</text>
+<text class="s" x="424" y="138">인스턴스에 쿨타임 시작</text>
+<line class="arr" x1="706" y1="102" x2="738" y2="102" marker-end="url(#ag)"/>
+<rect class="box" x="742" y="40" width="302" height="124" rx="10"/>
+<circle cx="776" cy="78" r="18" fill="#1C1E54"/><text class="n" x="776" y="85" text-anchor="middle">2</text>
+<text class="t" x="806" y="87">다른 아이템으로 교체</text>
+<text class="s" x="766" y="138">포션 인스턴스를 없앰</text>
+<line class="arr" x1="1048" y1="102" x2="1080" y2="102" marker-end="url(#ag)"/>
+<rect class="box" x="1084" y="40" width="302" height="124" rx="10"/>
+<circle cx="1118" cy="78" r="18" fill="#1C1E54"/><text class="n" x="1118" y="85" text-anchor="middle">3</text>
+<text class="t" x="1148" y="87">포션 다시 장착</text>
+<text class="s" x="1108" y="138">새 인스턴스를 만듦</text>
+<line class="arr" x1="1390" y1="102" x2="1422" y2="102" marker-end="url(#ag)"/>
+<rect class="bad" x="1426" y="40" width="302" height="124" rx="10"/>
+<circle cx="1460" cy="78" r="18" fill="#EA2261"/><text class="n" x="1460" y="85" text-anchor="middle">4</text>
+<text class="t" x="1490" y="87" style="fill:#C41A52">쿨타임 초기화</text>
+<text class="s" x="1450" y="138" style="fill:#C41A52">교체만으로 우회됨</text>
+
+<line x1="0" y1="232" x2="1728" y2="232" stroke="#E3E8EE" stroke-width="1.5" stroke-dasharray="8 6"/>
+
+<!-- [B] 줄 -->
+<text class="h" x="0" y="334">[B] <tspan style="font:400 26px D2Coding,Consolas,monospace">itemID</tspan>에 기록</text>
+<rect x="262" y="306" width="68" height="36" rx="18" fill="#533AFD"/><text x="296" y="331" text-anchor="middle" style="font:400 18px Pretendard,'Noto Sans KR',sans-serif;fill:#FFFFFF">채택</text>
+<line x1="0" y1="354" x2="340" y2="354" stroke="#533AFD" stroke-width="3"/>
+<text class="m" x="0" y="392">Dictionary&lt;itemID,</text>
+<text class="m" x="0" y="420">  사용 가능 시각&gt;</text>
+
+<rect class="box" x="400" y="300" width="302" height="124" rx="10"/>
+<circle cx="434" cy="338" r="18" fill="#1C1E54"/><text class="n" x="434" y="345" text-anchor="middle">1</text>
+<text class="t" x="464" y="347">포션 사용</text>
+<text class="s" x="424" y="398">포션 ID로 시각을 기록</text>
+<line class="arr" x1="706" y1="362" x2="738" y2="362" marker-end="url(#ag)"/>
+<rect class="box" x="742" y="300" width="302" height="124" rx="10"/>
+<circle cx="776" cy="338" r="18" fill="#1C1E54"/><text class="n" x="776" y="345" text-anchor="middle">2</text>
+<text class="t" x="806" y="347">다른 아이템으로 교체</text>
+<text class="s" x="766" y="398">기록은 그대로 남음</text>
+<line class="arr" x1="1048" y1="362" x2="1080" y2="362" marker-end="url(#ag)"/>
+<rect class="box" x="1084" y="300" width="302" height="124" rx="10"/>
+<circle cx="1118" cy="338" r="18" fill="#1C1E54"/><text class="n" x="1118" y="345" text-anchor="middle">3</text>
+<text class="t" x="1148" y="347">포션 다시 장착</text>
+<text class="s" x="1108" y="398"><tspan class="m">itemID</tspan>로 남은 시간 조회</text>
+<line class="arr" x1="1390" y1="362" x2="1422" y2="362" marker-end="url(#ag)"/>
+<rect class="good" x="1426" y="300" width="302" height="124" rx="10"/>
+<circle cx="1460" cy="338" r="18" fill="#533AFD"/><text class="n" x="1460" y="345" text-anchor="middle">4</text>
+<text class="t" x="1490" y="347" style="fill:#4434D4">남은 쿨타임 그대로</text>
+<text class="s" x="1450" y="398" style="fill:#4434D4">교체·재장착과 관계없이</text>
+
+<text class="s" x="400" y="482">휠 UI도 <tspan class="m">itemID</tspan>로 남은 시간을 조회해, 장착하지 않은 칸에도 쿨타임을 그림</text>
+</svg>
