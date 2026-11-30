@@ -320,11 +320,10 @@
       "ch": 6, "layout": "aside",
       "title": "멀티플레이에서도 쿨타임이 도는 포션·탐지기",
       "sub": "처음 문제였던, 다이너마이트에만 걸리던 쿨타임이 이제 아이템 종류와 관계없이 같은 규칙으로 걸린다",
-      "visual": { "src": "src/2-FolkSack/이미지/2-4_cooldown_potion_detector.gif", "w": 720, "h": 602, "alt": "멀티플레이에서 포션·탐지기를 쓰면 수량이 줄고 그 칸에 쿨타임이 돈다(한 녹화의 두 장면, 사이 77초 생략)" },
+      "visual": { "src": "src/2-FolkSack/이미지/2-4_cooldown_potion_detector.gif", "w": 720, "h": 604, "alt": "멀티플레이에서 포션·탐지기를 쓰면 수량이 줄고 그 칸에 쿨타임이 돈다" },
       "cards": [
         { "tag": { "text": "전", "tone": "before" }, "head": "쿨타임 없음", "text": "멀티플레이의 지뢰 · 포션 · 탐지기" },
-        { "tag": { "text": "후", "tone": "after" }, "head": "같은 규칙", "text": "쓰면 수량이 줄고, 그 칸에 쿨타임이 돎" },
-        { "head": "녹화", "text": "한 녹화의 두 장면(포션 → 탐지기), 사이 77초 생략" }
+        { "tag": { "text": "후", "tone": "after" }, "head": "같은 규칙", "text": "쓰면 수량이 줄고, 그 칸에 쿨타임이 돎" }
       ],
       "src": "문서 머리 GIF, 2.4"
     },
