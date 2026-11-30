@@ -154,7 +154,7 @@
         const col = el('div', 'dk-col');
         col.insertAdjacentHTML('beforeend', pill({ text: p.label, tone: p.tone }).replace('dk-pill', 'dk-pill lg'));
         col.append(visBox([p.visual]));
-        if (p.pin) col.append(card({ text: p.pin }, 'line'));
+        if (p.pin) col.append(card({ text: p.pin })); // 다른 카드와 같은 옅은 바탕(흰 테두리 카드는 빈 상자처럼 보임)
         main.append(col);
       }
     },

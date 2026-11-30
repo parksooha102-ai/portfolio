@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="600" viewBox="0 0 1728 600" role="img">
+<title>소개 홀과 종합 홀의 장애물 세기</title>
+<desc>슬라이드 본문(한 그림 크게, 1728×696 안)에 1:1로 그림. 왼쪽: 부스트 패드 세기 — 소개 홀 1-3은 6·8로 일반 샷 최대 세기 15보다 약함, 종합 홀 1-6은 8, 2-6은 10, 높이와 함께 나오는 2-3은 20, 2-5는 25. 오른쪽: 풍차 회전 속도 — 소개 홀 1-5는 30, 종합 홀 1-6·2-6은 그 두 배인 60, 높이·부스트와 함께 나오는 2-3은 가장 느린 5. 출처: 기술문서 §3.1, §3.3, §3.5.</desc>
+<defs>
+<style>
+.h{font:500 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.t{font:400 24px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.v{font:500 24px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.vi{font:500 24px Pretendard,'Noto Sans KR',sans-serif;fill:#4434D4}
+.s{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.si{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#4434D4}
+.bar{fill:#C9D2DE}
+.pick{fill:#B9B9F9;stroke:#533AFD;stroke-width:2}
+.base{stroke:#8A96A8;stroke-width:2}
+</style>
+</defs>
+<rect width="1728" height="600" fill="#FFFFFF"/>
+
+<!-- 왼쪽: 부스트 패드 (밑선 y 480, 1당 16px) -->
+<text class="h" x="0" y="34">부스트 패드 세기</text>
+<text class="s" x="214" y="34">홀마다 6~25</text>
+
+<line x1="0" y1="240" x2="672" y2="240" stroke="#1C1E54" stroke-width="2" stroke-dasharray="10 8"/>
+<text class="t" x="684" y="248">일반 샷 최대 15</text>
+
+<rect class="pick" x="40" y="384" width="64" height="96" rx="6"/>
+<rect class="pick" x="120" y="352" width="64" height="128" rx="6"/>
+<text class="vi" x="72" y="372" text-anchor="middle">6</text>
+<text class="vi" x="152" y="340" text-anchor="middle">8</text>
+<text class="si" x="112" y="296" text-anchor="middle">샷보다 세게 밀지 않음</text>
+
+<rect class="bar" x="280" y="352" width="64" height="128" rx="6"/>
+<rect class="bar" x="360" y="320" width="64" height="160" rx="6"/>
+<text class="v" x="312" y="340" text-anchor="middle">8</text>
+<text class="v" x="392" y="308" text-anchor="middle">10</text>
+
+<rect class="bar" x="520" y="160" width="64" height="320" rx="6"/>
+<rect class="bar" x="600" y="80" width="64" height="400" rx="6"/>
+<text class="v" x="552" y="148" text-anchor="middle">20</text>
+<text class="v" x="632" y="68" text-anchor="middle">25</text>
+
+<line class="base" x1="0" y1="480" x2="760" y2="480"/>
+<text class="t" x="112" y="520" text-anchor="middle">1-3</text>
+<text class="t" x="312" y="520" text-anchor="middle">1-6</text>
+<text class="t" x="392" y="520" text-anchor="middle">2-6</text>
+<text class="t" x="552" y="520" text-anchor="middle">2-3</text>
+<text class="t" x="632" y="520" text-anchor="middle">2-5</text>
+<text class="si" x="112" y="560" text-anchor="middle">소개 홀</text>
+<text class="s" x="352" y="560" text-anchor="middle">종합 홀</text>
+<text class="s" x="592" y="560" text-anchor="middle">높이와 함께</text>
+
+<line x1="864" y1="20" x2="864" y2="580" stroke="#E3E8EE" stroke-width="1.5"/>
+
+<!-- 오른쪽: 풍차 (밑선 y 480, 1당 6.4px) -->
+<text class="h" x="968" y="34">풍차 회전 속도</text>
+<text class="s" x="1158" y="34">홀마다 5~60</text>
+
+<rect class="pick" x="1008" y="288" width="64" height="192" rx="6"/>
+<text class="vi" x="1040" y="276" text-anchor="middle">30</text>
+
+<rect class="bar" x="1248" y="96" width="64" height="384" rx="6"/>
+<rect class="bar" x="1328" y="96" width="64" height="384" rx="6"/>
+<text class="v" x="1280" y="84" text-anchor="middle">60</text>
+<text class="v" x="1360" y="84" text-anchor="middle">60</text>
+<text class="s" x="1416" y="210">1-5의 두 배,</text>
+<text class="s" x="1416" y="238">날개 사이 틈이 더 짧음</text>
+
+<rect class="bar" x="1568" y="448" width="64" height="32" rx="6"/>
+<text class="v" x="1600" y="436" text-anchor="middle">5</text>
+<text class="s" x="1600" y="398" text-anchor="middle">가장 느림</text>
+
+<line class="base" x1="968" y1="480" x2="1728" y2="480"/>
+<text class="t" x="1040" y="520" text-anchor="middle">1-5</text>
+<text class="t" x="1280" y="520" text-anchor="middle">1-6</text>
+<text class="t" x="1360" y="520" text-anchor="middle">2-6</text>
+<text class="t" x="1600" y="520" text-anchor="middle">2-3</text>
+<text class="si" x="1040" y="560" text-anchor="middle">소개 홀</text>
+<text class="s" x="1320" y="560" text-anchor="middle">종합 홀</text>
+<text class="s" x="1600" y="560" text-anchor="middle">높이 · 부스트와 함께</text>
+</svg>
