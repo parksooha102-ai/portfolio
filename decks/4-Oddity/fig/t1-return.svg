@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="600" viewBox="0 0 1728 600" role="img">
+<title>무적이면 보스 코드에서 끝나 플레이어 코드가 불리지 않음</title>
+<desc>슬라이드 본문(한 그림 크게, 1728×696 안)에 1:1로 그림. 보스 공격이 보스 ApplyHit에 들어오면 보스 코드가 구르기 무적을 확인하고, 무적이면 바로 return한다. 그래서 플레이어 피격 처리와 회피 성공 피드백까지 닿지 않아, 플레이어 코드에서는 방금 피했다는 것을 알 방법이 없었다. 출처: 기술문서 §4.3 문제.</desc>
+<defs>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#273951" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#EA2261" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#C1C9D4" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>
+.h{font:500 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.t{font:400 24px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.g{font:400 24px Pretendard,'Noto Sans KR',sans-serif;fill:#8A96A8}
+.s{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.c{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#273951}
+.m{font:400 24px D2Coding,Consolas,monospace;fill:#0D253D}
+.box{fill:#F6F9FC;stroke:#64748D;stroke-width:1.5}
+.off{fill:#FFFFFF;stroke:#C1C9D4;stroke-width:1.5;stroke-dasharray:7 5}
+.area{fill:none;stroke:#C1C9D4;stroke-width:1.5;stroke-dasharray:8 6}
+.chip{fill:#FFFFFF;stroke:#C1C9D4;stroke-width:1.5}
+</style>
+</defs>
+<rect width="1728" height="600" fill="#FFFFFF"/>
+<text class="h" x="0" y="34">보스</text>
+<text class="h" x="1100" y="34">플레이어</text><text class="s" x="1214" y="34">피했다는 것을 알아야 하는 쪽</text>
+<rect class="area" x="1080" y="56" width="646" height="540" rx="14"/>
+
+<!-- 보스 공격 -->
+<rect class="box" x="0" y="130" width="240" height="96" rx="8"/>
+<text class="t" x="120" y="186" text-anchor="middle">보스 공격</text>
+<line x1="242" y1="178" x2="316" y2="178" stroke="#273951" stroke-width="2" marker-end="url(#ad)"/>
+
+<!-- 보스 ApplyHit -->
+<rect class="box" x="320" y="100" width="560" height="156" rx="8"/>
+<text class="t" x="348" y="150">보스 <tspan class="m">ApplyHit</tspan></text>
+<rect class="chip" x="348" y="180" width="300" height="44" rx="22"/><text class="c" x="498" y="209" text-anchor="middle">플레이어가 구르기 무적인가?</text>
+
+<!-- 무적 → return -->
+<line x1="600" y1="258" x2="600" y2="384" stroke="#EA2261" stroke-width="2.5" marker-end="url(#ar)"/>
+<text class="s" x="616" y="330" style="fill:#C41A52">무적</text>
+<rect x="430" y="390" width="340" height="112" rx="8" fill="#FDEAF0" stroke="#EA2261" stroke-width="2"/>
+<text x="600" y="438" text-anchor="middle" style="font:400 26px D2Coding,Consolas,monospace;fill:#C41A52">return;</text>
+<text class="s" x="600" y="476" text-anchor="middle" style="fill:#C41A52">보스 코드에서 바로 끝남</text>
+
+<!-- 플레이어 쪽 (닿지 않음) -->
+<line x1="882" y1="178" x2="1114" y2="178" stroke="#C1C9D4" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#am)"/>
+<rect class="off" x="1120" y="130" width="560" height="96" rx="8"/>
+<text class="g" x="1400" y="186" text-anchor="middle">플레이어 피격 처리</text>
+<line x1="1400" y1="228" x2="1400" y2="384" stroke="#C1C9D4" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#am)"/>
+<rect class="off" x="1120" y="390" width="560" height="112" rx="8"/>
+<text class="g" x="1400" y="454" text-anchor="middle">회피 성공 피드백</text>
+
+<line x1="772" y1="446" x2="1116" y2="446" stroke="#EA2261" stroke-width="2" stroke-dasharray="5 5"/>
+<circle cx="944" cy="446" r="24" fill="#FFFFFF" stroke="#EA2261" stroke-width="2.5"/>
+<path d="M933 435L955 457M955 435L933 457" stroke="#EA2261" stroke-width="3" stroke-linecap="round"/>
+<text class="t" x="944" y="512" text-anchor="middle" style="fill:#C41A52">닿지 않음</text>
+</svg>

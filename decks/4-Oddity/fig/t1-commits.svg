@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="610" viewBox="0 0 1728 610" role="img">
+<title>커밋 다섯 번에 걸쳐 보스 쪽에 쌓인 피격 판단</title>
+<desc>슬라이드 본문(한 그림 크게, 1728×696 안)에 1:1로 그림. 커밋 이력에 남은 순서: ① DamageInfo에 넉백 자리가 없어 보스가 넉백을 직접 걸었다 ② 구를 때도 넉백이 걸려 보스가 무적도 확인했다 ③ 무적이면 피해까지 보스 쪽에서 막았다 ④ 넉백 방향 계산도 보스 쪽에 더해졌다 ⑤ 자동 회피 칩을 넉백보다 먼저 묻기 위해 보스 코드에 칩 확인을 끼워 넣었다(본인의 수정). 아래 막대: 커밋마다 보스 ApplyHit이 맡은 일이 하나씩 쌓인다. 출처: 기술문서 §4.3 원인.</desc>
+<defs>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#273951" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>
+.h{font:500 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.t{font:400 24px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.s{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.ms{font:400 20px D2Coding,Consolas,monospace;fill:#64748D}
+.m{font:400 26px D2Coding,Consolas,monospace;fill:#0D253D}
+.n{font:600 22px Pretendard,'Noto Sans KR',sans-serif;fill:#FFFFFF}
+.c{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#273951}
+.co{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#8A96A8}
+.box{fill:#F6F9FC;stroke:#64748D;stroke-width:1.5}
+.bad{fill:#FDEAF0;stroke:#EA2261;stroke-width:2}
+.old{fill:#F6F9FC;stroke:#E3E8EE;stroke-width:1.5}
+.new{fill:#FFFFFF;stroke:#273951;stroke-width:1.5}
+.r{fill:#C41A52}
+</style>
+</defs>
+<rect width="1728" height="610" fill="#FFFFFF"/>
+<text class="h" x="0" y="34">커밋 이력에 남은 순서</text>
+
+<!-- 커밋 1~5 -->
+<rect class="box" x="0" y="64" width="312" height="190" rx="10"/>
+<circle cx="44" cy="110" r="23" fill="#1C1E54"/><text class="n" x="44" y="118" text-anchor="middle">1</text>
+<text class="t" x="80" y="119">넉백 직접 걸기</text>
+<text class="s" x="24" y="176"><tspan class="ms">DamageInfo</tspan>에 넉백을</text>
+<text class="s" x="24" y="206">담을 자리가 없어서</text>
+<line x1="316" y1="160" x2="350" y2="160" stroke="#273951" stroke-width="2" marker-end="url(#ad)"/>
+
+<rect class="box" x="354" y="64" width="312" height="190" rx="10"/>
+<circle cx="398" cy="110" r="23" fill="#1C1E54"/><text class="n" x="398" y="118" text-anchor="middle">2</text>
+<text class="t" x="434" y="119">무적 확인</text>
+<text class="s" x="378" y="176">구를 때도 넉백이</text>
+<text class="s" x="378" y="206">걸려서</text>
+<line x1="670" y1="160" x2="704" y2="160" stroke="#273951" stroke-width="2" marker-end="url(#ad)"/>
+
+<rect class="box" x="708" y="64" width="312" height="190" rx="10"/>
+<circle cx="752" cy="110" r="23" fill="#1C1E54"/><text class="n" x="752" y="118" text-anchor="middle">3</text>
+<text class="t" x="788" y="119">피해 차단</text>
+<text class="s" x="732" y="176">무적이면 피해까지</text>
+<text class="s" x="732" y="206">보스 쪽에서 막음</text>
+<line x1="1024" y1="160" x2="1058" y2="160" stroke="#273951" stroke-width="2" marker-end="url(#ad)"/>
+
+<rect class="box" x="1062" y="64" width="312" height="190" rx="10"/>
+<circle cx="1106" cy="110" r="23" fill="#1C1E54"/><text class="n" x="1106" y="118" text-anchor="middle">4</text>
+<text class="t" x="1142" y="119">방향 계산</text>
+<text class="s" x="1086" y="176">넉백 방향 계산도</text>
+<text class="s" x="1086" y="206">보스 쪽에 더함</text>
+<line x1="1378" y1="160" x2="1412" y2="160" stroke="#273951" stroke-width="2" marker-end="url(#ad)"/>
+
+<rect class="bad" x="1416" y="64" width="312" height="190" rx="10"/>
+<circle cx="1460" cy="110" r="23" fill="#EA2261"/><text class="n" x="1460" y="118" text-anchor="middle">5</text>
+<text class="t r" x="1496" y="119">칩 확인</text>
+<rect x="1608" y="92" width="100" height="34" rx="17" fill="#EA2261"/><text x="1658" y="115" text-anchor="middle" style="font:400 18px Pretendard,'Noto Sans KR',sans-serif;fill:#FFFFFF">본인 수정</text>
+<text class="s r" x="1440" y="176">자동 회피 칩을 넉백보다</text>
+<text class="s r" x="1440" y="206">먼저 묻기 위해</text>
+
+<!-- 쌓이는 일 -->
+<text class="h" x="0" y="330">보스 <tspan class="m">ApplyHit</tspan>이 맡은 일</text>
+<line x1="0" y1="602" x2="1728" y2="602" stroke="#E3E8EE" stroke-width="2"/>
+
+<rect class="new" x="0" y="548" width="312" height="44" rx="8"/><text class="c" x="156" y="577" text-anchor="middle">넉백</text>
+
+<rect class="old" x="354" y="548" width="312" height="44" rx="8"/><text class="co" x="510" y="577" text-anchor="middle">넉백</text>
+<rect class="new" x="354" y="496" width="312" height="44" rx="8"/><text class="c" x="510" y="525" text-anchor="middle">무적 확인</text>
+
+<rect class="old" x="708" y="548" width="312" height="44" rx="8"/><text class="co" x="864" y="577" text-anchor="middle">넉백</text>
+<rect class="old" x="708" y="496" width="312" height="44" rx="8"/><text class="co" x="864" y="525" text-anchor="middle">무적 확인</text>
+<rect class="new" x="708" y="444" width="312" height="44" rx="8"/><text class="c" x="864" y="473" text-anchor="middle">피해 차단</text>
+
+<rect class="old" x="1062" y="548" width="312" height="44" rx="8"/><text class="co" x="1218" y="577" text-anchor="middle">넉백</text>
+<rect class="old" x="1062" y="496" width="312" height="44" rx="8"/><text class="co" x="1218" y="525" text-anchor="middle">무적 확인</text>
+<rect class="old" x="1062" y="444" width="312" height="44" rx="8"/><text class="co" x="1218" y="473" text-anchor="middle">피해 차단</text>
+<rect class="new" x="1062" y="392" width="312" height="44" rx="8"/><text class="c" x="1218" y="421" text-anchor="middle">방향 계산</text>
+
+<rect class="old" x="1416" y="548" width="312" height="44" rx="8"/><text class="co" x="1572" y="577" text-anchor="middle">넉백</text>
+<rect class="old" x="1416" y="496" width="312" height="44" rx="8"/><text class="co" x="1572" y="525" text-anchor="middle">무적 확인</text>
+<rect class="old" x="1416" y="444" width="312" height="44" rx="8"/><text class="co" x="1572" y="473" text-anchor="middle">피해 차단</text>
+<rect class="old" x="1416" y="392" width="312" height="44" rx="8"/><text class="co" x="1572" y="421" text-anchor="middle">방향 계산</text>
+<rect x="1416" y="340" width="312" height="44" rx="8" fill="#FDEAF0" stroke="#EA2261" stroke-width="1.5"/><text class="c r" x="1572" y="369" text-anchor="middle">칩 확인</text>
+</svg>

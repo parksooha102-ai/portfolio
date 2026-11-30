@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="530" viewBox="0 0 1728 530" role="img">
+<title>칩 코드를 직접 참조하던 Player</title>
+<desc>슬라이드 본문(결론 띠가 있는 한 그림 크게, 1728×584 안)에 1:1로 그림. 점검 질문 "4. Superpower 폴더를 지워도 Player.cs가 컴파일되는가?". 플레이어 쪽의 Player가 칩·스킬 쪽(4. Superpower 폴더)의 PassiveSkillRunner를 직접 참조하고 있어, 칩 폴더 없이는 Player.cs가 컴파일되지 않는다. 출처: 기술문서 §4.4 리팩터링 판단 「의존 방향」.</desc>
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#EA2261" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>
+.h{font:500 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.t{font:400 24px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.s{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.m{font:400 24px D2Coding,Consolas,monospace;fill:#0D253D}
+.ml{font:400 28px D2Coding,Consolas,monospace;fill:#0D253D}
+.box{fill:#F6F9FC;stroke:#64748D;stroke-width:1.5}
+.area{fill:none;stroke:#C1C9D4;stroke-width:1.5;stroke-dasharray:8 6}
+.r{fill:#C41A52}
+</style>
+</defs>
+<rect width="1728" height="530" fill="#FFFFFF"/>
+
+<!-- 점검 질문 -->
+<rect x="0" y="0" width="1728" height="84" rx="12" fill="#F6F9FC"/>
+<rect x="32" y="24" width="96" height="36" rx="18" fill="#1C1E54"/><text x="80" y="49" text-anchor="middle" style="font:400 18px Pretendard,'Noto Sans KR',sans-serif;fill:#FFFFFF">점검</text>
+<text class="t" x="156" y="51"><tspan class="m">4. Superpower</tspan> 폴더를 지워도 <tspan class="m">Player.cs</tspan>가 컴파일되는가?</text>
+
+<!-- 두 영역 -->
+<rect class="area" x="0" y="124" width="760" height="300" rx="14"/>
+<text class="h" x="28" y="166">플레이어</text>
+<rect class="area" x="968" y="124" width="760" height="300" rx="14"/>
+<text class="h" x="996" y="166">칩 · 스킬</text><text class="s" x="1110" y="166"><tspan style="font:400 20px D2Coding,Consolas,monospace">4. Superpower</tspan> 폴더</text>
+
+<rect class="box" x="160" y="236" width="440" height="120" rx="10"/>
+<text class="ml" x="380" y="306" text-anchor="middle">Player</text>
+<rect class="box" x="1128" y="236" width="440" height="120" rx="10"/>
+<text class="ml" x="1348" y="306" text-anchor="middle">PassiveSkillRunner</text>
+
+<line x1="604" y1="296" x2="1120" y2="296" stroke="#EA2261" stroke-width="2.5" marker-end="url(#ar)"/>
+<text class="t r" x="864" y="278" text-anchor="middle">직접 참조</text>
+
+<!-- 답 -->
+<circle cx="560" cy="482" r="22" fill="#FFFFFF" stroke="#EA2261" stroke-width="2.5"/>
+<path d="M550 472L570 492M570 472L550 492" stroke="#EA2261" stroke-width="3" stroke-linecap="round"/>
+<text class="t r" x="598" y="491">아니오: 칩 폴더가 없으면 <tspan class="m r">Player.cs</tspan>도 컴파일되지 않음</text>
+</svg>

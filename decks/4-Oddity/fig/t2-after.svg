@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1728" height="500" viewBox="0 0 1728 500" role="img">
+<title>Player에는 빈 자리만, 칩이 꽂히는 IDamageGuard</title>
+<desc>슬라이드 본문(결론 띠가 있는 한 그림 크게, 1728×584 안)에 1:1로 그림. 플레이어 쪽 Player에는 IDamageGuard 빈 자리(인터페이스)만 있고, 칩·스킬 쪽(4. Superpower 폴더)의 SkillGuard가 그 자리에 자신을 꽂는다. SkillGuard는 피해를 받기 직전·죽기 직전에 발동하는 패시브의 질문을 받는다. 리팩터링 전에는 Player가 PassiveSkillRunner를 직접 참조했다. 출처: 기술문서 §4.4 「의존 방향」, §4.2.</desc>
+<defs>
+<marker id="ai" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#533AFD" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
+<style>
+.h{font:500 26px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.t{font:400 24px Pretendard,'Noto Sans KR',sans-serif;fill:#0D253D}
+.s{font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#64748D}
+.m{font:400 24px D2Coding,Consolas,monospace;fill:#0D253D}
+.ml{font:400 28px D2Coding,Consolas,monospace;fill:#0D253D}
+.box{fill:#F6F9FC;stroke:#64748D;stroke-width:1.5}
+.good{fill:#EBE9FE;stroke:#533AFD;stroke-width:2}
+.area{fill:none;stroke:#C1C9D4;stroke-width:1.5;stroke-dasharray:8 6}
+.r{fill:#C41A52}
+.i{fill:#4434D4}
+</style>
+</defs>
+<rect width="1728" height="500" fill="#FFFFFF"/>
+
+<rect class="area" x="0" y="40" width="760" height="340" rx="14"/>
+<text class="h" x="28" y="82">플레이어</text>
+<rect class="area" x="968" y="40" width="760" height="340" rx="14"/>
+<text class="h" x="996" y="82">칩 · 스킬</text><text class="s" x="1110" y="82"><tspan style="font:400 20px D2Coding,Consolas,monospace">4. Superpower</tspan> 폴더</text>
+
+<!-- Player와 빈 자리 -->
+<rect class="box" x="120" y="120" width="520" height="220" rx="12"/>
+<text class="ml" x="148" y="168">Player</text>
+<rect x="148" y="200" width="464" height="112" rx="10" fill="#FFFFFF" stroke="#533AFD" stroke-width="2" stroke-dasharray="8 6"/>
+<text class="m" x="380" y="248" text-anchor="middle">IDamageGuard</text>
+<text class="s i" x="380" y="286" text-anchor="middle">빈 자리 (인터페이스)</text>
+
+<!-- SkillGuard -->
+<rect class="good" x="1128" y="176" width="440" height="140" rx="12"/>
+<text class="ml" x="1348" y="234" text-anchor="middle">SkillGuard</text>
+<text class="s" x="1348" y="278" text-anchor="middle">받기 직전 · 죽기 직전 패시브</text>
+
+<line x1="1124" y1="252" x2="618" y2="256" stroke="#533AFD" stroke-width="2.5" marker-end="url(#ai)"/>
+<text class="t i" x="870" y="232" text-anchor="middle">빈 자리에 자신을 꽂음</text>
+
+<!-- 리팩터링 전 메모 -->
+<rect x="0" y="416" width="4" height="64" fill="#EA2261"/>
+<text class="s r" x="20" y="442">리팩터링 전에는</text>
+<text class="s r" x="20" y="472"><tspan style="font:400 20px D2Coding,Consolas,monospace">Player</tspan>가 <tspan style="font:400 20px D2Coding,Consolas,monospace">PassiveSkillRunner</tspan>를 직접 참조</text>
+</svg>
