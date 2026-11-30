@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="650" viewBox="0 0 1140 650" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="560" viewBox="0 0 1140 560" role="img">
 <title>설치형 아이템 공통 구조</title>
-<desc>슬라이드 본문(그림 + 오른쪽 카드, 그림 자리 1140×672 안)에 1:1로 그림. Item ← PlaceableItemBase(설치할 셀 계산) ← PlaceableItemBase&lt;T&gt;(설치 흐름은 여기 한 곳에만) ← MineItem(T = MineExplosive), TorchItem(T = TorchLight). 설치된 뒤의 동작은 IPlaceable.Place()를 구현한 MineExplosive(폭발)와 TorchLight(빛)가 맡음. 출처: 기술문서 §3.2 클래스 다이어그램.</desc>
+<desc>슬라이드 본문(그림 + 오른쪽 카드 + 결론 띠, 그림 자리 1140×584 안)에 1:1로 그림. Item ← PlaceableItemBase(설치할 셀 계산) ← PlaceableItemBase&lt;T&gt;(설치 흐름은 여기 한 곳에만) ← MineItem(T = MineExplosive), TorchItem(T = TorchLight). 설치된 뒤의 동작은 IPlaceable.Place()를 구현한 MineExplosive(폭발)와 TorchLight(빛)가 맡음. 출처: 기술문서 §3.2 클래스 다이어그램.</desc>
 <defs>
 <marker id="tri" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="22" markerHeight="22" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L11 6L1 11Z" fill="#FFFFFF" stroke="#64748D" stroke-width="1" stroke-linejoin="round"/></marker>
 <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M1 1L9 5L1 9" fill="none" stroke="#8A96A8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -16,53 +16,53 @@
 .real{stroke:#64748D;stroke-width:2;stroke-dasharray:7 5;fill:none}
 </style>
 </defs>
-<rect width="1140" height="650" fill="#FFFFFF"/>
-<text class="h" x="0" y="30">아이템 쪽</text><text class="s" x="132" y="30">어디에 놓을지</text>
-<text class="h" x="740" y="30">설치된 개체 쪽</text><text class="s" x="928" y="30">놓인 뒤 할 일</text>
-<rect class="area" x="0" y="50" width="704" height="596" rx="14"/>
-<rect class="area" x="740" y="50" width="398" height="596" rx="14"/>
+<rect width="1140" height="560" fill="#FFFFFF"/>
+<text class="h" x="0" y="28">아이템 쪽</text><text class="s" x="132" y="28">어디에 놓을지</text>
+<text class="h" x="740" y="28">설치된 개체 쪽</text><text class="s" x="928" y="28">놓인 뒤 할 일</text>
+<rect class="area" x="0" y="44" width="704" height="514" rx="14"/>
+<rect class="area" x="740" y="44" width="398" height="514" rx="14"/>
 
 <!-- Item -->
-<rect class="box" x="192" y="74" width="320" height="94" rx="8"/>
-<text class="st" x="352" y="100" text-anchor="middle">«abstract»</text>
-<text class="mh" x="352" y="130" text-anchor="middle">Item</text>
-<text class="ms" x="352" y="156" text-anchor="middle">Use() bool</text>
+<rect class="box" x="192" y="62" width="320" height="88" rx="8"/>
+<text class="st" x="352" y="86" text-anchor="middle">«abstract»</text>
+<text class="mh" x="352" y="114" text-anchor="middle">Item</text>
+<text class="ms" x="352" y="140" text-anchor="middle">Use() bool</text>
 <!-- PlaceableItemBase -->
-<rect class="box" x="192" y="212" width="320" height="84" rx="8"/>
-<text class="mh" x="352" y="246" text-anchor="middle">PlaceableItemBase</text>
-<text class="s" x="352" y="278" text-anchor="middle">설치할 셀 계산</text>
-<line class="inh" x1="352" y1="212" x2="352" y2="170" marker-end="url(#tri)"/>
+<rect class="box" x="192" y="186" width="320" height="80" rx="8"/>
+<text class="mh" x="352" y="218" text-anchor="middle">PlaceableItemBase</text>
+<text class="s" x="352" y="250" text-anchor="middle">설치할 셀 계산</text>
+<line class="inh" x1="352" y1="186" x2="352" y2="152" marker-end="url(#tri)"/>
 <!-- PlaceableItemBase<T> -->
-<rect x="152" y="340" width="400" height="96" rx="10" fill="#533AFD"/>
-<text x="352" y="380" text-anchor="middle" style="font:400 26px D2Coding,Consolas,monospace;fill:#FFFFFF">PlaceableItemBase&lt;T&gt;</text>
-<text x="352" y="416" text-anchor="middle" style="font:400 22px Pretendard,'Noto Sans KR',sans-serif;fill:#EBE9FE">설치 흐름은 여기 한 곳에만</text>
-<line class="inh" x1="352" y1="340" x2="352" y2="298" marker-end="url(#tri)"/>
+<rect x="152" y="302" width="400" height="92" rx="10" fill="#533AFD"/>
+<text x="352" y="340" text-anchor="middle" style="font:400 26px D2Coding,Consolas,monospace;fill:#FFFFFF">PlaceableItemBase&lt;T&gt;</text>
+<text x="352" y="374" text-anchor="middle" style="font:400 22px Pretendard,'Noto Sans KR',sans-serif;fill:#EBE9FE">설치 흐름은 여기 한 곳에만</text>
+<line class="inh" x1="352" y1="302" x2="352" y2="268" marker-end="url(#tri)"/>
 <!-- Mine / Torch Item -->
-<rect class="box" x="28" y="532" width="300" height="88" rx="8"/>
-<text class="mh" x="178" y="568" text-anchor="middle">MineItem</text>
-<text class="ms" x="178" y="600" text-anchor="middle">T = MineExplosive</text>
-<rect class="box" x="376" y="532" width="300" height="88" rx="8"/>
-<text class="mh" x="526" y="568" text-anchor="middle">TorchItem</text>
-<text class="ms" x="526" y="600" text-anchor="middle">T = TorchLight</text>
-<path class="inh" d="M178 532V486H352V438" marker-end="url(#tri)"/>
-<path class="inh" d="M526 532V486H352"/>
+<rect class="box" x="28" y="458" width="300" height="84" rx="8"/>
+<text class="mh" x="178" y="492" text-anchor="middle">MineItem</text>
+<text class="ms" x="178" y="524" text-anchor="middle">T = MineExplosive</text>
+<rect class="box" x="376" y="458" width="300" height="84" rx="8"/>
+<text class="mh" x="526" y="492" text-anchor="middle">TorchItem</text>
+<text class="ms" x="526" y="524" text-anchor="middle">T = TorchLight</text>
+<path class="inh" d="M178 458V426H352V396" marker-end="url(#tri)"/>
+<path class="inh" d="M526 458V426H352"/>
 
 <!-- IPlaceable -->
-<rect class="box" x="764" y="212" width="350" height="96" rx="8"/>
-<text class="st" x="939" y="238" text-anchor="middle">«interface»</text>
-<text class="mh" x="939" y="268" text-anchor="middle">IPlaceable</text>
-<text class="ms" x="939" y="294" text-anchor="middle">Place(position, cell)</text>
-<rect class="box" x="764" y="400" width="166" height="84" rx="8"/>
-<text class="mh" x="847" y="436" text-anchor="middle" style="font-size:21px">MineExplosive</text>
-<text class="s" x="847" y="468" text-anchor="middle">폭발</text>
-<rect class="box" x="948" y="400" width="166" height="84" rx="8"/>
-<text class="mh" x="1031" y="436" text-anchor="middle" style="font-size:21px">TorchLight</text>
-<text class="s" x="1031" y="468" text-anchor="middle">빛</text>
-<path class="real" d="M847 400V356H939V310" marker-end="url(#tri)"/>
-<path class="real" d="M1031 400V356H939"/>
+<rect class="box" x="764" y="186" width="350" height="96" rx="8"/>
+<text class="st" x="939" y="212" text-anchor="middle">«interface»</text>
+<text class="mh" x="939" y="242" text-anchor="middle">IPlaceable</text>
+<text class="ms" x="939" y="268" text-anchor="middle">Place(position, cell)</text>
+<rect class="box" x="764" y="358" width="166" height="84" rx="8"/>
+<text class="mh" x="847" y="394" text-anchor="middle" style="font-size:21px">MineExplosive</text>
+<text class="s" x="847" y="426" text-anchor="middle">폭발</text>
+<rect class="box" x="948" y="358" width="166" height="84" rx="8"/>
+<text class="mh" x="1031" y="394" text-anchor="middle" style="font-size:21px">TorchLight</text>
+<text class="s" x="1031" y="426" text-anchor="middle">빛</text>
+<path class="real" d="M847 358V320H939V284" marker-end="url(#tri)"/>
+<path class="real" d="M1031 358V320H939"/>
 
 <!-- 생성 → Place() -->
-<line x1="554" y1="400" x2="758" y2="440" stroke="#8A96A8" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ag)"/>
-<text class="s" x="572" y="376">생성 후</text>
-<text class="ms" x="572" y="476" style="fill:#64748D">Place()</text>
+<line x1="554" y1="364" x2="758" y2="396" stroke="#8A96A8" stroke-width="2" stroke-dasharray="4 4" marker-end="url(#ag)"/>
+<text class="s" x="572" y="342">생성 후</text>
+<text class="ms" x="572" y="430" style="fill:#64748D">Place()</text>
 </svg>

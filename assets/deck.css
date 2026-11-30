@@ -134,6 +134,7 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 .dk-code pre { margin: 0; flex: 1; font: 400 22px/1.6 var(--mono); display: flex; flex-direction: column; justify-content: flex-start; padding: 4px 0 8px; }
 .dk-ln { position: relative; display: block; padding: 0 28px 0 76px; white-space: pre; min-height: 1.6em; }
 .dk-ln.mark { background: var(--primary-bg); }
+.dk-code.before .dk-ln.mark { background: var(--ruby-bg); } /* 리팩터링 전·문제 코드: 짚은 줄을 루비로(인디고는 해결·채택 색) */
 .dk-ln .no { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); min-width: 36px; height: 36px; padding: 0 9px; border-radius: 18px; background: var(--dark); color: #fff; font: 600 20px/1 var(--sans); font-style: normal; font-feature-settings: "tnum"; display: grid; place-items: center; }
 .L-code .dk-row:last-child .dk-card { padding: 24px 28px; flex-direction: row; align-items: center; gap: 18px; }
 .L-code .dk-row:last-child .dk-card .txt { font-size: 22px; }

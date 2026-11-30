@@ -64,6 +64,11 @@
 <text x="436" y="470" style="font:400 26px D2Coding,Consolas,monospace;fill:#FFFFFF">true면 StartCooldown(def)</text>
 <text x="436" y="504" style="font:400 22px Pretendard,'Noto Sans KR',sans-serif;fill:#EBE9FE">쿨타임은 아이템 종류와 관계없이 여기 한 곳에서만 시작</text>
 
+<!-- 리팩터링 전과 대비 (6쪽) -->
+<rect x="1200" y="436" width="300" height="80" rx="10" fill="#FDEAF0" stroke="#EA2261" stroke-width="1.5"/>
+<text x="1222" y="468" style="font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#C41A52">리팩터링 전에는</text>
+<text x="1222" y="498" style="font:400 20px Pretendard,'Noto Sans KR',sans-serif;fill:#C41A52">다이너마이트 분기에만 있었음</text>
+
 <!-- 미리보기 종료 -->
 <line class="q7-msg" x1="620" y1="572" x2="1054" y2="572" marker-end="url(#ah)"/>
 <text class="q7-m" x="640" y="560">OnClearPreview()</text><text class="q7-s" x="844" y="560">미리보기 종료도 한 번만</text>

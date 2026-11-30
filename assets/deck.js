@@ -176,7 +176,7 @@
       main.classList.add('L-code');
       const r = el('div', 'dk-row');
       for (const c of s.code) {
-        const box = el('div', 'dk-code');
+        const box = el('div', `dk-code ${c.tone || ''}`);
         box.append(el('header', '', `${pill({ text: c.label, tone: c.tone })}<span>${esc(c.name)}</span>`));
         let html = c.lines.map(esc);
         if (window.hljs) { try { html = hljs.highlight(c.lines.join('\n'), { language: c.lang || 'csharp' }).value.split('\n'); } catch (e) { errors.push(String(e)); } }
