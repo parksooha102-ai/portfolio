@@ -155,6 +155,7 @@ body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: anti
 .dk-table th.pick { background: var(--primary-bg); color: var(--primary-deep); }
 .dk-table .sym { width: 1%; white-space: nowrap; padding-right: 0; font: 400 32px var(--sans); color: var(--primary); text-align: center; }
 .dk-table .sym.part { color: var(--ruby); }
+.dk-table .sym.none { color: var(--mute); } /* – 확인 못 함: 달성(인디고)도 미달(루비)도 아님 */
 .dk-legend { flex: none; font: 400 18px var(--sans); color: var(--mute); }
 
 /* ── 표지 · 닫는 장 ── */

@@ -202,7 +202,7 @@
       const cls = (i) => (i === t.pick ? 'pick' : '');
       const cell = (c) => (Array.isArray(c) ? `${fmt(c[0])}<small>${fmt(c[1])}</small>` : fmt(c));
       tb.append(el('thead', '', `<tr>${t.head.map((h, i) => `<th class="${cls(i)}${i === t.sym ? ' sym' : ''}">${typeof h === 'object' ? `${esc(h.text)} ${pill(h.pill)}` : esc(h)}</th>`).join('')}</tr>`));
-      tb.append(el('tbody', '', t.rows.map((r) => `<tr>${r.map((c, i) => (i === t.sym ? `<td class="sym${/[△×]/.test(c) ? ' part' : ''}">${esc(c)}</td>` : `<td class="${cls(i)}">${cell(c)}</td>`)).join('')}</tr>`).join('')));
+      tb.append(el('tbody', '', t.rows.map((r) => `<tr>${r.map((c, i) => (i === t.sym ? `<td class="sym${/[△×]/.test(c) ? ' part' : /^[–-]$/.test(c) ? ' none' : ''}">${esc(c)}</td>` : `<td class="${cls(i)}">${cell(c)}</td>`)).join('')}</tr>`).join('')));
       main.append(tb);
       if (s.legend) main.append(el('div', 'dk-legend', esc(s.legend)));
     },
