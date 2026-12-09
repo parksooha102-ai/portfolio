@@ -1,0 +1,46 @@
+/* custom/resume.html · custom/cover.html 공용 — custom/index.html과 같은 손잡이(../theme/theme.css의 --t-*) */
+:root {
+  --accent: var(--t-accent, #2F6FEB); --ink: var(--t-ink, #111418); --body: var(--t-body, #3A414B); --muted: var(--t-muted, #6B7380);
+  --line: var(--t-line, #E3E6EA); --line-2: var(--t-line-2, #C9CED6); --bg: var(--t-bg, #FFFFFF); --surface: var(--t-surface, #FFFFFF); --tint: var(--t-bg, #F5F7FA);
+  --radius: var(--t-radius, 12px); --pill: var(--t-pill, 8px); --display: var(--t-display, 'Pretendard');
+  color-scheme: var(--t-scheme, light);
+}
+body { margin: 0; background: var(--bg); color: var(--body); font-family: 'Pretendard', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 760px) { .wrap { padding: 0 32px; } }
+.ink { color: var(--ink); } .muted { color: var(--muted); } .accent { color: var(--accent); }
+.rule { border-color: var(--line); } .surface { background: var(--surface); } .tint { background: var(--tint); } .r-big { border-radius: var(--radius); }
+.keep { word-break: keep-all; }
+.eyebrow { font-family: var(--display), 'Pretendard', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+code { font-family: 'D2Coding', ui-monospace, Consolas, monospace; font-size: .9em; background: var(--bg); border: 1px solid var(--line); border-radius: min(var(--pill), 4px); padding: 0 .3em; word-break: break-all; }
+.btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--pill); font-weight: 600; font-size: 14px; transition: background .15s, color .15s, border-color .15s; cursor: pointer; }
+.btn-solid { background: var(--accent); color: #fff; } .btn-solid:hover { filter: brightness(.92); }
+.btn-line { border: 1px solid var(--line-2); color: var(--ink); background: var(--surface); } .btn-line:hover { border-color: var(--ink); }
+.chip { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: min(var(--pill), 5px); font-family: var(--display), 'Pretendard', sans-serif; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; border: 1px solid var(--line-2); color: var(--muted); background: var(--surface); }
+a.chip:hover { border-color: var(--accent); color: var(--accent); }
+.num { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+/* 머리 띠 — custom/index.html에도 같은 규칙이 있습니다 */
+.site-head { background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); }
+.head-row { max-width: 1120px; }
+.nav a:hover { color: var(--ink); }
+.nav a.is-here { color: var(--accent); font-weight: 600; }
+.print-btn { height: 32px; padding: 0 12px; font-size: 13px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sec, [id] { scroll-margin-top: 112px; }
+.sec-title { display: flex; align-items: center; gap: 10px; }
+.sec-title::before { content: ''; width: 4px; height: 20px; border-radius: 2px; background: var(--accent); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tbl th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line-2); background: var(--tint); }
+.tbl td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.para p + p { margin-top: .9em; }
+
+@page { size: A4; margin: 14mm 14mm 16mm; }
+@media print {
+  body { background: #fff; font-size: 13px; }
+  .no-print { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .avoid { break-inside: avoid; }
+  .sec { padding-top: 18px !important; padding-bottom: 18px !important; }
+  a { color: inherit; text-decoration: none; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

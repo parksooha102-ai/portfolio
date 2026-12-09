@@ -46,7 +46,7 @@
   .card:hover .more, .card.is-open .more { color: var(--accent); }
   .card { cursor: pointer; font: inherit; color: inherit; padding: 0; }
   .card.is-open { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-  .detail { scroll-margin-top: 72px; animation: pf-open .22s ease-out; }
+  .detail { scroll-margin-top: 112px; animation: pf-open .22s ease-out; }
   @keyframes pf-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
   @media (prefers-reduced-motion: reduce) { .detail { animation: none; } .card { transition: none; } }
   .card:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -54,7 +54,12 @@
   .chip { display: inline-flex; align-items: center; height: 22px; padding: 0 7px; border-radius: min(var(--pill), 5px); font-family: var(--display), 'Pretendard', sans-serif; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; border: 1px solid var(--line-2); color: var(--muted); background: var(--surface); }
   a.chip:hover { border-color: var(--accent); color: var(--accent); }
   .num { font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  /* 머리 띠 — custom/sub.css에도 같은 규칙이 있습니다 */
+  .site-head { background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); }
   .nav a:hover { color: var(--ink); }
+  .nav a.is-here { color: var(--accent); font-weight: 600; }
+  .print-btn { height: 32px; padding: 0 12px; font-size: 13px; }
+  #projects, #stack, #contact { scroll-margin-top: 104px !important; }
 </style>
 </head>
 <body>
@@ -112,15 +117,24 @@
   function metaOf(p, label) { const m = (p.meta || []).find(function (x) { return x.label === label; }); return m ? m.value : ''; }
 
   // ── 절 ──
+  // 머리 띠(두 줄): 윗줄 = 페이지 탭 + 인쇄, 아랫줄 = 이 페이지의 절 탭.
+  // resume.html · cover.html은 sub.js의 header()로 같은 모양을 그립니다 — 한쪽을 바꾸면 다른 쪽도 맞춥니다.
   function Nav(props) {
     const s = props.s, pr = props.profile;
-    return h('header', { className: 'sticky top-0 z-20 border-b rule', style: { background: 'color-mix(in srgb, var(--surface) 92%, transparent)', backdropFilter: 'blur(8px)' } },
+    const pages = [['index.html', s('name.portfolio'), true], ['resume.html', '이력서'], ['cover.html', '자기소개서']];
+    const secs = [['projects', s('page.nav-projects')], ['stack', s('page.nav-stack')], ['contact', s('page.nav-contact')]];
+    return h('header', { className: 'site-head sticky top-0 z-20 border-b rule' },
       h('div', { className: 'wrap flex items-center justify-between h-14 gap-4' },
         h('a', { href: '#top', className: 'ink font-bold text-[15px] whitespace-nowrap' }, pr.name),
-        h('nav', { className: 'nav flex gap-4 sm:gap-6 text-[14px] muted overflow-x-auto' },
-          h('a', { href: '#projects', className: 'whitespace-nowrap' }, s('page.nav-projects')),
-          h('a', { href: '#stack', className: 'whitespace-nowrap' }, s('page.nav-stack')),
-          h('a', { href: '#contact', className: 'whitespace-nowrap' }, s('page.nav-contact')))));
+        h('nav', { className: 'nav flex items-center gap-4 sm:gap-6 text-[14px] muted', 'aria-label': '페이지' },
+          pages.map(function (p) {
+            return h('a', { key: p[0], href: p[0], className: 'whitespace-nowrap' + (p[2] ? ' is-here' : ''), 'aria-current': p[2] ? 'page' : undefined }, p[1]);
+          }),
+          // 메인 페이지는 화면용이라, 인쇄는 A4용 포트폴리오 페이지(../index.html)에서
+          h('a', { href: '../index.html', className: 'btn btn-line print-btn whitespace-nowrap' }, '인쇄 · PDF'))),
+      h('div', { className: 'border-t rule' },
+        h('nav', { className: 'wrap nav flex items-center justify-start md:justify-end gap-5 h-10 text-[13px] muted overflow-x-auto', 'aria-label': '이 페이지의 절' },
+          secs.map(function (x) { return h('a', { key: x[0], href: '#' + x[0], className: 'whitespace-nowrap' }, x[1]); }))));
   }
 
   function Hero(props) {
@@ -136,7 +150,9 @@
             pr.intro.split('\n').filter(Boolean).map(function (l, i) { return h('p', { key: i }, l); })) : null,
           h('div', { className: 'mt-8 flex flex-wrap gap-3' },
             pr.email ? h('a', { className: 'btn btn-solid', href: 'mailto:' + pr.email }, '이메일') : null,
-            pr.github ? h('a', { className: 'btn btn-line', href: pr.github, target: '_blank', rel: 'noopener' }, 'GitHub') : null)),
+            pr.github ? h('a', { className: 'btn btn-line', href: pr.github, target: '_blank', rel: 'noopener' }, 'GitHub') : null,
+            h('a', { className: 'btn btn-line', href: 'resume.html' }, '이력서'),
+            h('a', { className: 'btn btn-line', href: 'cover.html' }, '자기소개서'))),
         feature ? h('a', { href: '#p-' + encodeURIComponent(feature.id), className: 'md:col-span-5 block', title: feature.title },
           h('img', { className: 'media r-big border rule', src: img(feature.id, feature.cover), alt: feature.title, loading: 'eager' })) : null));
   }

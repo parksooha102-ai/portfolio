@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이력서</title>
+<!--
+  이력서 — custom/index.html과 같은 디자인.
+  이름·한 줄 정체성·연락처: ../data/portfolio.json(← profile.md) · 기술 스택: 같은 파일의 skills · 프로젝트: ../data/projects/*.json
+  학력·교육, 프로젝트 한 줄 소개 바꾸기, 자기소개 요약: ../resume.md(수강생이 직접 씀)
+  인쇄(Ctrl+P)하면 A4로 나옵니다.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="sub.css">
+<link rel="stylesheet" href="../theme/theme.css">
+<script src="sub.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(async function () {
+  'use strict';
+  const S = window.PFSub, esc = S.esc, inline = S.inline;
+  const pad = function (n) { return String(n).padStart(2, '0'); };
+  const isUrl = function (u) { return /^https?:\/\//.test(String(u || '')); };
+  const metaOf = function (p, label) { const m = (p.meta || []).find(function (x) { return x.label === label; }); return m ? m.value : ''; };
+  const docUrl = function (id) { return '../doc.html?p=' + encodeURIComponent(id); };
+  const short = function (t) { return String(t).replace(/\s*\([^)]*\)\s*$/, ''); };
+
+  try {
+    const [base, md] = await Promise.all([S.fetchJson('../data/portfolio.json'), S.fetchText('../resume.md')]);
+    const projects = (await Promise.all((base.projects || []).map(function (id) {
+      return S.fetchJson('../data/projects/' + encodeURIComponent(id) + '.json').catch(function () { return null; });
+    }))).filter(Boolean);
+    S.applyAccent(base);
+    const pr = base.profile || {};
+    document.title = (pr.name ? pr.name + ' · ' : '') + '이력서';
+
+    const secs = S.parseMd(md);
+    const find = function (title) { return secs.find(function (x) { return x.title.replace(/\s+/g, '') === title.replace(/\s+/g, ''); }); };
+    const edu = find('학력 및 교육');
+    const taglineSec = find('프로젝트 한 줄 소개');
+    const introSec = find('자기소개 요약');
+    const taglines = {};
+    if (taglineSec) taglineSec.blocks.forEach(function (b) {
+      if (b.type === 'list') b.items.forEach(function (it) { const m = it.match(/^([^:]+):\s*(.+)$/); if (m) taglines[m[1].trim()] = m[2].trim(); });
+    });
+
+    const tabs = []; // 절 탭(아랫줄) — 실제로 그린 절만
+    const sec = function (id, title, body) {
+      tabs.push([id, title]);
+      return '<section id="' + id + '" class="sec border-t rule py-12 md:py-14"><h2 class="sec-title ink font-bold text-[22px] mb-6">' + esc(title) + '</h2>' + body + '</section>';
+    };
+
+    // ── 머리 ──
+    let html = '<main class="wrap pb-16">';
+    html += '<section id="top" class="pt-12 pb-10 md:pt-16">' +
+      (pr.nameEn ? '<p class="eyebrow mb-3">' + esc(pr.nameEn) + ' · Résumé</p>' : '') +
+      '<h1 class="ink font-extrabold text-[40px] md:text-[48px] leading-[1.1] tracking-tight">' + esc(pr.name || '') + '</h1>' +
+      (pr.headline ? '<p class="ink text-[20px] md:text-[24px] font-semibold leading-snug mt-3 keep">' + esc(pr.headline) + '</p>' : '') +
+      '<dl class="mt-6 grid grid-cols-[72px_minmax(0,1fr)] gap-x-4 gap-y-2 text-[15px]">' +
+      (pr.email ? '<dt class="eyebrow !text-[12px] pt-[3px]">Email</dt><dd><a class="ink underline underline-offset-2" href="mailto:' + esc(pr.email) + '">' + esc(pr.email) + '</a></dd>' : '') +
+      (pr.github ? '<dt class="eyebrow !text-[12px] pt-[3px]">GitHub</dt><dd><a class="ink underline underline-offset-2" href="' + esc(pr.github) + '" target="_blank" rel="noopener">' + esc(pr.github.replace(/^https?:\/\//, '')) + '</a></dd>' : '') +
+      '</dl></section>';
+
+    // ── 학력 및 교육 ──
+    const tbl = edu && edu.blocks.find(function (b) { return b.type === 'table'; });
+    if (tbl) {
+      html += sec('edu', '학력 및 교육', '<div class="overflow-x-auto avoid"><table class="tbl"><thead><tr>' +
+        tbl.head.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        tbl.rows.map(function (r) {
+          return '<tr>' + r.map(function (c, k) {
+            return '<td class="' + (k === 0 ? 'ink font-semibold whitespace-nowrap' : '') + (/~/.test(c) ? ' num whitespace-nowrap' : '') + ' keep">' + inline(c) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div>');
+    }
+
+    // ── 기술 스택 (data/portfolio.json skills) ──
+    const idx = {}; projects.forEach(function (p) { idx[p.id] = short(p.title); });
+    if ((base.skills || []).length) {
+      html += sec('stack', '기술 스택', base.skills.map(function (sk) {
+        return '<div class="avoid grid md:grid-cols-12 gap-2 md:gap-6 py-4 border-t rule first:border-t-0 first:pt-0">' +
+          '<h3 class="md:col-span-4 ink font-semibold text-[16px] keep">' + esc(sk.name) + '</h3>' +
+          '<ul class="md:col-span-8 space-y-1.5">' + (sk.evidence || []).map(function (ev) {
+            return '<li class="flex flex-col sm:flex-row sm:gap-4 text-[14px] leading-relaxed">' +
+              (idx[ev.project] ? '<span class="shrink-0 sm:w-32 text-[12px] font-semibold muted pt-[2px]">' + esc(idx[ev.project]) + '</span>' : '') +
+              '<span class="keep">' + inline(ev.text) + '</span></li>';
+          }).join('') + '</ul></div>';
+      }).join(''));
+    }
+
+    // ── 주요 프로젝트 (data/projects) ──
+    if (projects.length) {
+      html += sec('projects', '주요 프로젝트', '<div class="space-y-4">' + projects.map(function (p, i) {
+        const team = p.team && p.team.type === 'team';
+        const kind = (team ? '팀 프로젝트' : '개인 프로젝트') + (p.team && p.team.size ? ' · ' + p.team.size : '');
+        const period = metaOf(p, '기간');
+        const tagline = taglines[p.id] || p.tagline || '';
+        const hl = (p.highlights || []).slice(0, 3);
+        const links = [
+          { href: docUrl(p.id), label: '상세 문서 →' },
+          isUrl(p.links && p.links.github) ? { href: p.links.github, label: 'GitHub ↗', ext: true } : null,
+          isUrl(p.links && p.links.video) ? { href: p.links.video, label: '시연 영상 ↗', ext: true } : null
+        ].filter(Boolean);
+        return '<article class="avoid surface border rule r-big overflow-hidden">' +
+          '<div class="tint border-b rule px-5 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[13px]">' +
+            '<span class="flex items-center gap-2"><span class="chip">' + pad(i + 1) + '</span><span class="muted font-semibold">' + esc(kind) + '</span></span>' +
+            (period ? '<span class="muted num">' + esc(period) + '</span>' : '') + '</div>' +
+          '<div class="px-5 py-5">' +
+            '<h3 class="ink font-bold text-[20px] leading-snug keep">' + esc(p.title) + '</h3>' +
+            (tagline ? '<p class="mt-1.5 text-[15px] leading-relaxed keep">' + inline(tagline) + '</p>' : '') +
+            '<dl class="mt-4 grid grid-cols-[72px_minmax(0,1fr)] gap-x-4 gap-y-2 text-[14px] leading-relaxed">' +
+              (team && p.team.role ? '<dt class="muted font-semibold">내 역할</dt><dd class="keep">' + inline(p.team.role) + '</dd>' : '') +
+              (hl.length ? '<dt class="muted font-semibold">핵심 구현</dt><dd><ul class="space-y-1">' + hl.map(function (f) { return '<li class="keep">· ' + inline(f.title) + '</li>'; }).join('') + '</ul></dd>' : '') +
+              ((p.tags || []).length ? '<dt class="muted font-semibold">기술</dt><dd class="flex flex-wrap gap-1.5">' + p.tags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') + '</dd>' : '') +
+            '</dl>' +
+            '<div class="no-print mt-5 flex flex-wrap gap-2">' + links.map(function (l, k) {
+              return '<a class="btn ' + (k === 0 ? 'btn-solid' : 'btn-line') + ' !h-9 text-[13px]" href="' + esc(l.href) + '"' + (l.ext ? ' target="_blank" rel="noopener"' : '') + '>' + l.label + '</a>';
+            }).join('') + '</div>' +
+          '</div></article>';
+      }).join('') + '</div>');
+    }
+
+    // ── 자기소개 요약 → 자기소개서 ──
+    if (introSec && introSec.blocks.length) {
+      let n = 0, body = '';
+      introSec.blocks.forEach(function (b) {
+        if (b.type === 'h3') { n++; body += '<h3 class="ink font-semibold text-[16px] mt-6 first:mt-0 keep">' + inline(b.text) + '</h3>'; }
+        else if (b.type === 'p' && /^\*\*[^*]+\*\*$/.test(b.text)) body += '<p class="tint r-big px-5 py-4 ink font-semibold text-[17px] mb-6 keep">' + esc(b.text.slice(2, -2)) + '</p>';
+        else if (b.type === 'p') body += '<p class="mt-1.5 text-[15px] leading-relaxed keep">' + inline(b.text) + '</p>';
+      });
+      html += sec('intro', '자기소개', '<div class="avoid">' + body + '</div>' +
+        '<div class="no-print mt-8"><a class="btn btn-solid" href="cover.html">자기소개서 전문 보기 →</a></div>');
+    }
+
+    html += '</main>';
+    document.getElementById('root').innerHTML = S.header(pr.name || '', 'resume', tabs) + html;
+  } catch (e) { S.fail(String(e && e.message || e)); }
+})();
+</script>
+</body>
+</html>

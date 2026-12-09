@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자기소개서</title>
+<!--
+  자기소개서 — custom/index.html과 같은 디자인.
+  본문은 ../cover-letter.md(수강생이 직접 씀)를 그대로 그립니다. 이름은 ../data/portfolio.json(← profile.md).
+  인쇄(Ctrl+P)하면 A4로 나옵니다.
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="sub.css">
+<link rel="stylesheet" href="../theme/theme.css">
+<script src="sub.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(async function () {
+  'use strict';
+  const S = window.PFSub, esc = S.esc, inline = S.inline;
+  try {
+    const [base, md] = await Promise.all([S.fetchJson('../data/portfolio.json'), S.fetchText('../cover-letter.md')]);
+    S.applyAccent(base);
+    const pr = base.profile || {};
+    document.title = (pr.name ? pr.name + ' · ' : '') + '자기소개서';
+    const secs = S.parseMd(md).filter(function (x) { return x.title; });
+
+    let html = S.header(pr.name || '', 'cover', secs.map(function (x, i) { return ['q' + (i + 1), x.title]; })) + '<main class="wrap pb-16">';
+    html += '<section id="top" class="pt-12 pb-8 md:pt-16">' +
+      (pr.nameEn ? '<p class="eyebrow mb-3">' + esc(pr.nameEn) + ' · Cover Letter</p>' : '') +
+      '<h1 class="ink font-extrabold text-[36px] md:text-[44px] leading-[1.1] tracking-tight">자기소개서</h1>' +
+      '<p class="muted mt-3 text-[15px]">' + esc(pr.name || '') + (pr.headline ? ' · ' + esc(pr.headline) : '') + '</p>' +
+      '</section>'; // 목차는 머리 띠 아랫줄(절 탭)이 맡음
+
+    secs.forEach(function (x, i) {
+      let body = '';
+      x.blocks.forEach(function (b) {
+        if (b.type === 'h3') body += '<p class="ink font-semibold text-[17px] mb-4 keep">[' + inline(b.text) + ']</p>';
+        else if (b.type === 'p') body += '<p class="text-[16px] leading-[1.85] keep">' + inline(b.text) + '</p>';
+      });
+      html += '<section id="q' + (i + 1) + '" class="sec border-t rule py-10 md:py-12">' +
+        '<h2 class="sec-title ink font-bold text-[22px] mb-5">' + esc(x.title) + '</h2><div class="para">' + body + '</div></section>';
+    });
+
+    html += '<div class="no-print border-t rule pt-8 flex flex-wrap gap-3"><a class="btn btn-line" href="resume.html">← 이력서</a><a class="btn btn-line" href="index.html">포트폴리오</a></div></main>';
+    document.getElementById('root').innerHTML = html;
+  } catch (e) { S.fail(String(e && e.message || e)); }
+})();
+</script>
+</body>
+</html>
