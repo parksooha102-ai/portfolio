@@ -5,6 +5,8 @@
   --radius: var(--t-radius, 12px); --pill: var(--t-pill, 8px); --display: var(--t-display, 'Pretendard');
   color-scheme: var(--t-scheme, light);
 }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; background: var(--bg); color: var(--body); font-family: 'Pretendard', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 760px) { .wrap { padding: 0 32px; } }
