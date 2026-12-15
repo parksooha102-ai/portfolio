@@ -70,6 +70,7 @@
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .no-print { display: none !important; }
     .print-only { display: block; }
+    .print-only.print-links { display: grid; }
     .wrap { max-width: none; padding: 0; }
     .detail { animation: none; break-before: page; border: 0; background: none; }
     .detail .p-cover { max-height: 62mm; }
@@ -151,7 +152,22 @@
   }
   function metaOf(p, label) { const m = (p.meta || []).find(function (x) { return x.label === label; }); return m ? m.value : ''; }
 
-  // 인쇄 때만 보이는 주소 목록 — 화면의 버튼 대신 종이에서 칠 수 있는 글자로
+  // 첫 쪽 링크 아이콘(24px 상자 기준 SVG 경로). 주소로 종류를 고름 — 모르는 주소는 link
+  const ICON_PATH = {
+    mail: 'M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zm1.8.3 7.2 5.6 7.2-5.6v-.1H4.8zm14.4 2.2-6.6 5.1a1 1 0 0 1-1.2 0L4.8 9v8.3h14.4z',
+    github: 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2',
+    youtube: 'M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.2 22 12 22 12s0-3.2-.4-4.8M10 15V9l5.2 3z',
+    link: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m6.9 6h-2.95a15.6 15.6 0 0 0-1.38-3.56A8 8 0 0 1 18.9 8M12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96M4.26 14a8 8 0 0 1 0-4h3.38a16.5 16.5 0 0 0 0 4zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56A8 8 0 0 1 5.08 16m2.95-8H5.08a8 8 0 0 1 4.33-3.56A15.6 15.6 0 0 0 8.03 8M12 19.96A14 14 0 0 1 10.09 16h3.82A14 14 0 0 1 12 19.96M14.34 14H9.66a14.7 14.7 0 0 1 0-4h4.68a14.7 14.7 0 0 1 0 4m.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8 8 0 0 1-4.33 3.56M16.36 14a16.5 16.5 0 0 0 0-4h3.38a8 8 0 0 1 0 4z'
+  };
+  function iconOf(href) {
+    if (/^mailto:/.test(href)) return 'mail';
+    if (/github\.com/.test(href)) return 'github';
+    if (/youtu\.?be/.test(href)) return 'youtube';
+    return 'link';
+  }
+
+  // 인쇄 때만 보이는 주소 목록 — 화면의 버튼 대신 종이에서 칠 수 있는 글자로. 행: [라벨, 보이는 주소, 링크 주소]
+  // 링크로 거는 이유: 브라우저가 PDF로 저장할 때 <a>를 누를 수 있는 링크로 남김
   function PrintUrls(props) {
     const rows = props.rows.filter(Boolean);
     if (!rows.length) return null;
@@ -159,7 +175,22 @@
       rows.map(function (r) {
         return h('div', { key: r[0], className: 'flex gap-3' },
           h('dt', { className: 'muted font-semibold w-36 shrink-0' }, r[0]),
-          h('dd', { className: 'm-0 ink', style: { wordBreak: 'break-all' } }, r[1]));
+          h('dd', { className: 'm-0 ink', style: { wordBreak: 'break-all' } }, h('a', { href: r[2] }, r[1])));
+      }));
+  }
+
+  // 첫 쪽(인쇄)의 연락 링크 — 아이콘 + 라벨 + 누를 수 있는 주소. 행: [라벨, 보이는 주소, 링크 주소]
+  function PrintLinks(props) {
+    const rows = props.rows.filter(Boolean);
+    return h('ul', { className: 'print-only print-links mt-8 grid grid-cols-2 gap-3' },
+      rows.map(function (r) {
+        return h('li', { key: r[0] },
+          h('a', { href: r[2], className: 'flex items-center gap-3 border rule r-big px-4 py-3' },
+            h('span', { className: 'shrink-0 w-9 h-9 rounded-full flex items-center justify-center', style: { background: 'var(--accent)' } },
+              h('svg', { viewBox: '0 0 24 24', width: 18, height: 18, fill: '#fff', 'aria-hidden': true }, h('path', { d: ICON_PATH[iconOf(r[2])] }))),
+            h('span', { className: 'min-w-0' },
+              h('span', { className: 'block text-[11px] font-semibold muted' }, r[0]),
+              h('span', { className: 'block text-[13px] ink font-medium', style: { wordBreak: 'break-all' } }, r[1]))));
       }));
   }
 
@@ -199,14 +230,16 @@
             pr.email ? h('a', { className: 'btn btn-solid', href: 'mailto:' + pr.email }, '이메일') : null,
             pr.github ? h('a', { className: 'btn btn-line', href: pr.github, target: '_blank', rel: 'noopener' }, 'GitHub') : null,
             h('a', { className: 'btn btn-line', href: 'resume.html' }, '이력서'),
-            h('a', { className: 'btn btn-line', href: 'cover.html' }, '자기소개서')),
-          h(PrintUrls, { rows: [
-            pr.email ? ['이메일', pr.email] : null,
-            pr.github ? ['GitHub', visibleUrl(pr.github)] : null,
-            [props.s('name.portfolio'), visibleUrl('index.html')]
-          ] })),
+            h('a', { className: 'btn btn-line', href: 'cover.html' }, '자기소개서'))),
         feature ? h('a', { href: '#p-' + encodeURIComponent(feature.id), className: 'md:col-span-5 print:col-span-5 block', title: feature.title },
-          h('img', { className: 'media r-big border rule', src: img(feature.id, feature.cover), alt: feature.title, loading: 'eager' })) : null));
+          h('img', { className: 'media r-big border rule', src: img(feature.id, feature.cover), alt: feature.title, loading: 'eager' })) : null),
+      // 인쇄 첫 쪽: 전폭 2열 링크 상자(왼쪽 단 안에 두면 긴 주소가 줄바꿈됨)
+      // 기타 링크(profile.md — 유튜브 등)는 GitHub 다음에, 이 포트폴리오 주소는 맨 끝에
+      h(PrintLinks, { rows: [
+        pr.email ? ['이메일', pr.email, 'mailto:' + pr.email] : null,
+        pr.github ? ['GitHub', visibleUrl(pr.github), pr.github] : null
+      ].concat((pr.links || []).filter(function (l) { return isUrl(l.url); }).map(function (l) { return [l.label, visibleUrl(l.url), l.url]; }))
+        .concat([[props.s('name.portfolio'), visibleUrl('index.html'), new URL('index.html', location.href).href]]) }));
   }
 
   function Card(props) {
@@ -280,7 +313,7 @@
                   f.what ? h('p', { className: 'mt-1.5 text-[15px] leading-relaxed', style: { wordBreak: 'keep-all' } }, rich(f.what)) : null)));
           }))) : null),
       isPrint
-        ? h(PrintUrls, { cls: 'pt-4 border-t rule', rows: links.map(function (l) { return [l.label, visibleUrl(l.href)]; }) })
+        ? h(PrintUrls, { cls: 'pt-4 border-t rule', rows: links.map(function (l) { return [l.label, visibleUrl(l.href), new URL(l.href, location.href).href]; }) })
         : h('div', { className: 'flex flex-wrap gap-3 px-6 md:px-8 pb-6 md:pb-8' },
             links.map(function (l) {
               return h('a', { key: l.href, className: 'btn ' + (l.solid ? 'btn-solid' : 'btn-line'), href: l.href,
@@ -362,7 +395,7 @@
         h('div', { className: 'flex flex-col sm:flex-row gap-3 min-w-0 no-print' },
           pr.email ? h('a', { className: 'btn btn-solid justify-center', href: 'mailto:' + pr.email }, pr.email) : null,
           pr.github ? h('a', { className: 'btn btn-line justify-center', href: pr.github, target: '_blank', rel: 'noopener' }, 'GitHub') : null),
-        h(PrintUrls, { cls: '!mt-0', rows: [pr.email ? ['이메일', pr.email] : null, pr.github ? ['GitHub', visibleUrl(pr.github)] : null] })),
+        h(PrintUrls, { cls: '!mt-0', rows: [pr.email ? ['이메일', pr.email, 'mailto:' + pr.email] : null, pr.github ? ['GitHub', visibleUrl(pr.github), pr.github] : null] })),
       h('div', { className: 'wrap pb-10 text-[13px] muted flex flex-wrap gap-x-4 gap-y-1 no-print' },
         h('span', null, '© ' + pr.name),
         h('a', { href: '../index.html', className: 'underline underline-offset-2' }, '인쇄용 ' + props.s('name.portfolio'))));
