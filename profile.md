@@ -12,7 +12,7 @@
 - 이메일: parksooha102@gmail.com
 - GitHub: https://github.com/parksooha102-ai
 - 기타 링크:
-  <!-- 내 유튜브 링크 예정 — 주소가 생기면 위 줄에 "유튜브 https://..." 형식으로 적기 -->
+  - 유튜브: https://www.youtube.com/@parksooha-b4o
 
 ## 자기소개
 
