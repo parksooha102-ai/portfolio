@@ -79,6 +79,13 @@
     #top { padding-top: 24mm !important; }
     #projects, #stack { break-before: page; }
     .print-list > .detail:first-child { break-before: auto; }      /* 절 제목과 첫 프로젝트가 같은 쪽에 */
+    /* 기술 스택은 한 쪽에 — 화면 간격 그대로면 한 쪽을 조금 넘어 마지막 줄 하나만 다음 쪽으로 밀림 */
+    #stack > .wrap, #contact > .wrap { padding-top: 0 !important; padding-bottom: 24px !important; }
+    #stack h2 { margin-bottom: 12px !important; font-size: 22px !important; }
+    #stack .stack-row { padding-top: 10px !important; padding-bottom: 10px !important; }
+    #stack .stack-row h3 { font-size: 15px !important; }
+    #stack .stack-row ul > li + li { margin-top: 6px !important; }
+    #stack .stack-row li { font-size: 13px !important; line-height: 1.6 !important; }
     #contact { background: none; }
     a { color: inherit; text-decoration: none; }
   }
