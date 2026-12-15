@@ -130,7 +130,8 @@
         else if (b.type === 'p' && /^\*\*[^*]+\*\*$/.test(b.text)) body += '<p class="tint r-big px-5 py-4 ink font-semibold text-[17px] mb-6 keep">' + esc(b.text.slice(2, -2)) + '</p>';
         else if (b.type === 'p') body += '<p class="mt-1.5 text-[15px] leading-relaxed keep">' + inline(b.text) + '</p>';
       });
-      html += sec('intro', '자기소개', '<div class="avoid">' + body + '</div>' +
+      // 본문 전체를 avoid로 묶지 않음 — 남은 자리보다 길면 통째로 다음 쪽으로 밀려 절 제목만 남음
+      html += sec('intro', '자기소개', '<div>' + body + '</div>' +
         '<div class="no-print mt-8"><a class="btn btn-solid" href="cover.html">자기소개서 전문 보기 →</a></div>');
     }
 

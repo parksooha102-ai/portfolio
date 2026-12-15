@@ -38,7 +38,7 @@
     secs.forEach(function (x, i) {
       let body = '';
       x.blocks.forEach(function (b) {
-        if (b.type === 'h3') body += '<p class="ink font-semibold text-[17px] mb-4 keep">[' + inline(b.text) + ']</p>';
+        if (b.type === 'h3') body += '<p class="keep-next ink font-semibold text-[17px] mb-4 keep">[' + inline(b.text) + ']</p>';
         else if (b.type === 'p') body += '<p class="text-[16px] leading-[1.85] keep">' + inline(b.text) + '</p>';
       });
       html += '<section id="q' + (i + 1) + '" class="sec border-t rule py-10 md:py-12">' +
