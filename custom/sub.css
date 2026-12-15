@@ -35,6 +35,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .tbl th { text-align: left; font-size: 13px; font-weight: 600; color: var(--muted); padding: 10px 12px; border-bottom: 1px solid var(--line-2); background: var(--tint); }
 .tbl td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .para p + p { margin-top: .9em; }
+/* 이력서 증명사진 — 3:4, 인쇄에서는 약 3×4cm */
+/* 높이는 왼쪽 인적사항 블록에 맞춰 늘림(align-self: stretch) — 너비만 정하고 남는 부분은 object-fit으로 잘라 냄 */
+.photo { width: 168px; align-self: stretch; object-fit: cover; border-radius: 8px; }
+@media (max-width: 480px) { .photo { width: 96px; } }
 
 @page { size: A4; margin: 14mm 14mm 16mm; }
 @media print {
@@ -52,12 +56,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   /* 이력서 첫 쪽에 기술 스택까지 들어가게 간격을 줄임 */
   #top { padding-top: 0 !important; padding-bottom: 8px !important; }
   #top h1 { font-size: 36px; }
-  #top dl { margin-top: 12px; }
+  #top .photo { width: 37mm; border-radius: 4px; }
+  #top dl { margin-top: 10px; row-gap: 2px; }
   #edu, #stack { padding-top: 12px !important; padding-bottom: 12px !important; }
   #edu .sec-title, #stack .sec-title { margin-bottom: 12px; }
   #edu .tbl th { padding: 6px 12px; }
   #edu .tbl td { padding: 8px 12px; }
-  #stack .avoid { padding-top: 6px; padding-bottom: 6px; }
+  #stack .avoid { padding-top: 4px; padding-bottom: 4px; }
+  #stack .avoid h3 { font-size: 15px; }
   #stack li { line-height: 1.5; }
   /* 이력서 프로젝트 카드 4장이 한 쪽에 들어가게 2×2로 */
   #projects .space-y-4 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
